@@ -847,7 +847,7 @@ O.bub = ({ w = 4.6, l = 6, c = '#cfeaff' } = {}) => {
 O.grape = ({ r = 2.5, c = ['#7b4bd1', '#8f5be0', '#6a3cc0'], leaf = 1, s = 1.35 } = {}) => {
   const L = []; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const x = (i + (j & 1) * .5) * s * .86, z = j * s * .75, d = Math.hypot(x, z); if (d < r - .3) L.push({ x, y: -.5, z, s, c: lin(c[(i + j * 2 + 40) % c.length]), g: -2 }); }
   const ball = polar('gr', [[0, .60, WH], [.36, .56, WH], [.68, .43, WH], [.9, .22, WH], [1, -.02, WH], [.93, -.2, WH], [.6, -.45, WH], [0, -.55, WH]], fRnd(.52), 24);
-  return obj({ foot: pol(fRnd(r), null), h: 1.4, snd: 'bubble', juicy: 1, inst: 0, press: 1, pr: .85, stay: 5, lift: -.2, bumps: .62, soft: .15, crumb: c[0], parts: [part(null, WH, MT.jel, { I: instances(ball, L), b: [0, -9, 0, 2], in2: 1 }), part(polar('grb' + r, pSlab(.9), fRnd(r * .86), 40), c[2], MT.but, { M: mT(0, -.55, 0) })] });
+  return obj({ foot: pol(fRnd(r), null), h: 1.4, snd: 'uzum', juicy: 1, inst: 0, press: 1, pr: .85, stay: 5, lift: -.2, bumps: .62, soft: .15, crumb: c[0], parts: [part(null, WH, MT.jel, { I: instances(ball, L), b: [0, -9, 0, 2], in2: 1 }), part(polar('grb' + r, pSlab(.9), fRnd(r * .86), 40), c[2], MT.but, { M: mT(0, -.55, 0) })] });
 };
 O.honey = ({ r = 2.8, c = ['#ffc93c', '#ffb21a', '#ffd766'], base = '#e58e10' } = {}) => {
   const L = [], s = .62; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const x = (i + (j & 1) * .5) * s * 1.80, z = j * s * 1.56; if (Math.hypot(x, z) < r - .42) L.push({ x, y: 0, z, s, c: lin(c[(i * 2 + j + 40) % c.length]), g: -1 }); }
@@ -856,7 +856,7 @@ O.honey = ({ r = 2.8, c = ['#ffc93c', '#ffb21a', '#ffd766'], base = '#e58e10' } 
 O.mug = ({ r = 2.6, h = 2.6, c = '#ff8f9c', liq = '#6b3d22', fl = 'mar', ice = 0, sn = 'liquid' } = {}) => {
   const P = [[.90, -1.4, WH], [.90, -.3, WH], [.905, -.06, WH], [.93, 0, WH], [.97, 0, WH], [1, -.06, WH], [1, -.35, WH], [.99, -h * .6, WH], [.93, -h * .86, WH], [.80, -h, WH], [0, -h, WH]], L = [];
   const col = { mar: ['#ffffff', '#fff1f4'], buz: ['#dff4ff', '#eefaff'], kalp: ['#ff9dbb', '#ffd0dd'], bon: ['#ff7aa8', '#ffd84d', '#7ad7ff'] }[fl]; if (col) for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + rnd(), d = r * (.38 + rnd() * .38); L.push({ x: Math.cos(a) * d, y: .13, z: Math.sin(a) * d, q: quat([rnd(), rnd() + .3, rnd()], rnd() * 2), c: lin(col[i % col.length]), g: -2 }); }
-  const p = obj({ foot: pol(fRnd(r), null), h, liquid: .42, wall: r * .88 - .34, slow: .72, soft: .10, R: .9, rec: 3, snd: sn, crumb: liq, steam: !ice, parts: [part(polar('mug' + r + h, P, fRnd(r), 56), c, MT.cer), part(polar('liq' + r, [[0, 0, WH], [.3, 0, WH], [.6, 0, WH], [.8, 0, WH], [.915, 0, WH]], fRnd(r), 56), liq, [.06, 1.3, .5, .22], { M: mT(0, -.30, 0), b: [.05, -1, 0, 0] })] });
+  const p = obj({ foot: pol(fRnd(r), null), h, liquid: .42, wall: r * .88 - .34, slow: .72, soft: .10, R: .9, rec: 3, snd: ice && sn === 'liquid' ? 'buzlu' : sn, crumb: liq, steam: !ice, parts: [part(polar('mug' + r + h, P, fRnd(r), 56), c, MT.cer), part(polar('liq' + r, [[0, 0, WH], [.3, 0, WH], [.6, 0, WH], [.8, 0, WH], [.915, 0, WH]], fRnd(r), 56), liq, [.06, 1.3, .5, .22], { M: mT(0, -.30, 0), b: [.05, -1, 0, 0] })] });
   if (L.length) p.parts.push(part(null, WH, MT.moc, { I: instances(rbox(.62, .62, .5, .17, WH, 1, 1), L), M: mT(0, -.30, 0), b: [.2, -1, 0, 0], in2: 1, float: 1 }));
   if (!ice) p.parts.push(part(memo('kulp', () => nets(q => Math.hypot(Math.hypot(q[0], q[1]) - .72, q[2]) - .2, [-1.05, -1.05, -.35], [1.05, 1.05, .35], .11)), c, MT.cer, { M: mT(r * 1.06, -h * .5, 0) })); return p;
 };
@@ -874,14 +874,14 @@ O.waffle = ({ w = 4.6, l = 5.2, c = '#e8ab57', inn = '#ffe2ab', sos = '#ffb300' 
   return sites(obj({ foot: rect(w, l), h: 1, soft: .12, snd: 'cookie', inn: lin(inn), crumb: c, gap: .16, parts: [part(rbox(w, l, 1, .28), c, MT.coo, { crk: 1, tex, b: [0, -1, 0, 0] })] }));
 };
 O.donut = ({ r = 2.7, c = '#ff8fc0', ham = '#e8b06a', spr = ['#fff36b', '#6be0ff', '#ffffff', '#a06bff', '#7dff9a'], crk = 0 } = {}) => {
-  const g = lin(c), b = lin(ham), P = [[0, -.42, b], [.16, -.36, g], [.28, -.08, g], [.46, .0, g], [.7, -.03, g], [.88, -.2, g], [.965, -.45, g], [.985, -.58, g], [1, -.66, b], [1, -.95, b], [.93, -1.3, b], [.74, -1.5, b], [0, -1.5, b]], p = obj({ foot: pol(fRnd(r), P.map(q => [q[0], Math.max(q[1], -.42)])), h: 1.5, soft: .5, R: 1.2, rec: 1.3, snd: 'butter', crumb: c, inn: b, parts: [part(polar('dn' + r + c + ham, P, fRnd(r), 60), WH, MT.wax, { b: [0, -1.5, 0, 0] })] });
+  const g = lin(c), b = lin(ham), P = [[0, -.42, b], [.16, -.36, g], [.28, -.08, g], [.46, .0, g], [.7, -.03, g], [.88, -.2, g], [.965, -.45, g], [.985, -.58, g], [1, -.66, b], [1, -.95, b], [.93, -1.3, b], [.74, -1.5, b], [0, -1.5, b]], p = obj({ foot: pol(fRnd(r), P.map(q => [q[0], Math.max(q[1], -.42)])), h: 1.5, soft: .5, R: 1.2, rec: 1.3, snd: 'hamur', crumb: c, inn: b, parts: [part(polar('dn' + r + c + ham, P, fRnd(r), 60), WH, MT.wax, { b: [0, -1.5, 0, 0] })] });
   const L = []; for (let i = 0; i < 46; i++) { const a = i * 2.399, d = r * (.32 + .5 * ((i * .618) % 1)); L.push({ x: Math.cos(a) * d, y: topAt(p, Math.cos(a) * d, Math.sin(a) * d) + .05, z: Math.sin(a) * d, q: quat([0, 1, 0], rnd() * 6), c: lin(spr[i % spr.length]), g: -2 }); } p.parts.push(part(null, WH, MT.wax, { I: instances(rbox(.30, .11, .11, .05, WH, 1, 1), L), b: [0, -1.5, 0, 0], in2: 1 })); return p;
 };
 O.maca = ({ r = 2.3, c = '#b7a0f0', cr = '#fff4e0', yuz } = {}) => {
-  const a = lin(c), b = lin(cr), P = [[0, 0, a], [.55, -.01, a], [.82, -.07, a], [.95, -.22, a], [1, -.45, a], [1.0, -.6, a], [.94, -.64, b], [.96, -.78, b], [.94, -.92, b], [1, -.96, a], [1, -1.12, a], [.93, -1.35, a], [.7, -1.5, a], [0, -1.5, a]]; return obj({ foot: pol(fRnd(r), P), h: 1.5, soft: .34, squash: .24, rec: 1.6, snd: 'mochi', crumb: c, parts: [part(polar('mc' + r + c + cr, P, fRnd(r), 56), WH, MT.moc, { b: [0, -1.5, 0, 0] })] });
+  const a = lin(c), b = lin(cr), P = [[0, 0, a], [.55, -.01, a], [.82, -.07, a], [.95, -.22, a], [1, -.45, a], [1.0, -.6, a], [.94, -.64, b], [.96, -.78, b], [.94, -.92, b], [1, -.96, a], [1, -1.12, a], [.93, -1.35, a], [.7, -1.5, a], [0, -1.5, a]]; return obj({ foot: pol(fRnd(r), P), h: 1.5, soft: .34, squash: .24, rec: 1.6, snd: 'makaron', crumb: c, parts: [part(polar('mc' + r + c + cr, P, fRnd(r), 56), WH, MT.moc, { b: [0, -1.5, 0, 0] })] });
 };
 O.cake = ({ r = 2.4, cs = ['#fff3e6', '#ff9fbb', '#fff3e6', '#c98350'], f = 'daire', cap, soft = .5, cherry = 1 } = {}) => {
-  const k = cs.map(lin), P = [[0, 0, k[0]], [.7, 0, k[0]], [.92, -.05, k[0]], [1, -.2, k[0]], [1.02, -.42, k[0]], [.99, -.5, k[1]], [.99, -.78, k[1]], [1.0, -.84, k[2]], [1, -1.02, k[2]], [.985, -1.08, k[3]], [.985, -1.7, k[3]], [.9, -1.85, k[3]], [0, -1.85, k[3]]], rf = f === 'daire' ? fRnd(r) : fHeart(r * 1.12), p = obj({ foot: pol(rf, P), h: 1.85, soft, rec: 1, snd: 'butter', crumb: cs[0], parts: [part(polar('ca' + f + r + cs.join(), P, rf, 72), WH, MT.but, { b: [0, -1.85, 0, 0] })] });
+  const k = cs.map(lin), P = [[0, 0, k[0]], [.7, 0, k[0]], [.92, -.05, k[0]], [1, -.2, k[0]], [1.02, -.42, k[0]], [.99, -.5, k[1]], [.99, -.78, k[1]], [1.0, -.84, k[2]], [1, -1.02, k[2]], [.985, -1.08, k[3]], [.985, -1.7, k[3]], [.9, -1.85, k[3]], [0, -1.85, k[3]]], rf = f === 'daire' ? fRnd(r) : fHeart(r * 1.12), p = obj({ foot: pol(rf, P), h: 1.85, soft, rec: 1, snd: 'hamur', crumb: cs[0], parts: [part(polar('ca' + f + r + cs.join(), P, rf, 72), WH, MT.but, { b: [0, -1.85, 0, 0] })] });
   if (cherry) { const L = []; for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; L.push({ x: Math.cos(a) * rf(a) * .8, y: .16, z: Math.sin(a) * rf(a) * .8, s: .62, c: lin('#e3213f'), g: -2 }); } p.parts.push(part(null, WH, MT.gla, { I: instances(polar('ch', pDome(.8), fRnd(.4), 18), L.map(e => ({ ...e, y: .42 }))), b: [0, -1.85, 0, 0], in2: 1 })); } return p;
 };
 O.pud = ({ r = 2.4, c = '#ffd45e', top = '#8a4310' } = {}) => {
@@ -892,12 +892,12 @@ O.berry = ({ r = 2.4, h = 2.6 } = {}) => { const t = cvTex('cil', 256, 256, x =>
 O.gift = ({ w = 4.2, l = 4.4, h = 2.2, c = '#d8263c', rib = '#ffe08a' } = {}) => { const t = cvTex('gf' + rib, 512, 512, x => { x.fillStyle = rib; x.fillRect(206, 0, 100, 512); x.fillRect(0, 206, 512, 100); x.globalAlpha = .5; x.fillStyle = '#fff'; for (let j = 0; j < 6; j++) for (let i = 0; i < 6; i++) { const X = i * 92 + 26, Y = j * 92 + 26; if (Math.abs(X - 256) > 60 && Math.abs(Y - 256) > 60) { x.beginPath(); x.arc(X, Y, 9, 0, TAU); x.fill(); } } }); return sites(obj({ foot: rect(w, l), h, soft: .30, rec: .8, snd: 'paper', inn: lin('#fff4dc'), crumb: rib, parts: [part(rbox(w, l, h, .2), c, MT.wax, { tex: t, crk: 1, b: [0, -h, 0, 0] })] })); };
 O.snow = ({ f = 'kup', w = 4.8, l = 5.6, r = 2.8, h = 1.5, c = '#f3f9ff' } = {}) => { const P = pSlab(h), rf = fRnd(r); return obj({ foot: f === 'kup' ? rect(w, l) : pol(rf, P), h, soft: .15, R: .42, rec: .012, trail: .40, snd: 'snow', crumb: '#ffffff', parts: [part(f === 'kup' ? rbox(w, l, h, .5, WH, 1, .15) : polar('sn' + r + h, P, rf, 96, 0, .14), c, MT.sno, { b: [0, -h, .20, 0] })] }); };
 O.ice = ({ w = 4.4, l = 5, h = 1.5, c = '#9fdcff', f = 'kup', r = 2.6 } = {}) => { const P = pSlab(h), rf = f === 'alti' ? fHex(r) : fRnd(r); return sites(obj({ foot: f === 'kup' ? rect(w, l) : pol(rf, P), h, soft: .06, snd: 'ice', inn: lin('#f4fcff'), gap: .055, crumb: '#e6f8ff', slip: .35, parts: [part(f === 'kup' ? rbox(w, l, h, .16) : polar('ice' + f + r + h, P, rf, 60), c, [.05, 1.6, .5, .45], { al: .62, crk: 1, b: [0, -h, 0, 0] })] })); };
-O.choc = ({ n = 4, m = 5, c = ['#6b3a1e', '#7a4526'], s = 1.05 } = {}) => { const p = O.keys({ rows: Array.from({ length: m }, (_, j) => (j % 2 ? '♥ ♥ ♥ ' : ' ♥ ♥ ♥').slice(0, n)), c, gc: '#a86a3e', base: '#55290f', s, snd: 'cookie', mt: MT.wax }); p.press = .14; p.parts[0].b = [0, -9, .14, 1]; p.crumb = c[0]; return p; };
+O.choc = ({ n = 4, m = 5, c = ['#6b3a1e', '#7a4526'], s = 1.05 } = {}) => { const p = O.keys({ rows: Array.from({ length: m }, (_, j) => (j % 2 ? '♥ ♥ ♥ ' : ' ♥ ♥ ♥').slice(0, n)), c, gc: '#a86a3e', base: '#55290f', s, snd: 'cikolata', mt: MT.wax }); p.press = .14; p.parts[0].b = [0, -9, .14, 1]; p.crumb = c[0]; return p; };
 O.lolly = ({ r = 2.6, cs = ['#ff5d8f', '#fff'], h = .9 } = {}) => { const t = cvTex('lo' + cs.join(), 512, 512, x => { x.translate(256, 256); const n = cs.length * 3; for (let i = 0; i < n; i++) { x.fillStyle = cs[i % cs.length]; x.beginPath(); x.moveTo(0, 0); for (let k = 0; k <= 24; k++) { const R = k / 24 * 256, a = i / n * TAU + k * .07; x.lineTo(Math.cos(a) * R, Math.sin(a) * R); } for (let k = 24; k >= 0; k--) { const R = k / 24 * 256, a = (i + 1) / n * TAU + k * .07; x.lineTo(Math.cos(a) * R, Math.sin(a) * R); } x.fill(); } }); const p = O.shape({ f: 'daire', r, h, c: cs[0], inn: '#ffffff', snd: 'glass', tex: t, mt: MT.gla }); return p; };
-O.lego = ({ n = 4, m = 5, c = '#ff4d4d', h = 1.3 } = {}) => { const s = 1.08, L = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) L.push({ x: (i - (n - 1) / 2) * s, y: .2, z: (j - (m - 1) / 2) * s, c: WH, g: -2 }); return obj({ foot: rect(n * s, m * s), h, snd: 'wood', soft: .20, R: 1.0, rec: 2.5, lift: .16, crumb: c, parts: [part(rbox(n * s, m * s, h, .12), c, MT.pla, { b: [0, -h, 0, 0] }), part(null, lin(c), MT.pla, { I: instances(polar('stud', [[0, 0, WH], [.8, 0, WH], [.95, -.03, WH], [1, -.1, WH], [1, -.3, WH]], fRnd(.33), 22), L), in2: 1, b: [.2, -h, 0, 0] })] }); };
+O.lego = ({ n = 4, m = 5, c = '#ff4d4d', h = 1.3 } = {}) => { const s = 1.08, L = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) L.push({ x: (i - (n - 1) / 2) * s, y: .2, z: (j - (m - 1) / 2) * s, c: WH, g: -2 }); return obj({ foot: rect(n * s, m * s), h, snd: 'plastik', soft: .20, R: 1.0, rec: 2.5, lift: .16, crumb: c, parts: [part(rbox(n * s, m * s, h, .12), c, MT.pla, { b: [0, -h, 0, 0] }), part(null, lin(c), MT.pla, { I: instances(polar('stud', [[0, 0, WH], [.8, 0, WH], [.95, -.03, WH], [1, -.1, WH], [1, -.3, WH]], fRnd(.33), 22), L), in2: 1, b: [.2, -h, 0, 0] })] }); };
 O.planet = ({ r = 2.4, c = '#ffb56b', b = '#e07a3f', inn = '#fff08a', ring } = {}) => { const t = cvTex('pl' + c + b, 256, 256, x => { x.fillStyle = b; [[20, 26], [70, 14], [104, 34], [160, 18], [200, 30]].forEach(([y, h], i) => { x.beginPath(); x.moveTo(0, y); for (let k = 0; k <= 16; k++) x.lineTo(k * 16, y + Math.sin(k * .7 + i) * 6); for (let k = 16; k >= 0; k--) x.lineTo(k * 16, y + h + Math.sin(k * .6 + i * 2) * 6); x.fill(); }); }); const p = O.orn({ r, c, inn }); p.parts[0].tex = t; p.parts[0].tx = [1, 1, r * 1.02, r * .95]; p.parts[0].mt = MT.wax; p.snd = 'wax'; if (ring) p.parts.push(part(polar('halka', [[.87, 0, WH], [.89, .05, WH], [.99, .06, WH], [1.10, .05, WH], [1.12, 0, WH], [1.10, -.05, WH], [.89, -.05, WH], [.87, 0, WH]], fRnd(3.35), 72), ring, MT.pla, { M: mul(mT(0, -r * .95, 0), mZ(.2), mX(.12)), em: .15 })); return p; };
 O.moon = ({ r = 2.6, h = 1.8, c = '#f4ecc8' } = {}) => { const t = disc('ay', x => { x.fillStyle = 'rgba(170,150,100,.55)'; for (const [a, b, R] of [[-90, -60, 46], [70, -110, 30], [110, 40, 52], [-40, 90, 36], [-140, 40, 22], [20, 0, 20], [20, 150, 24]]) { x.beginPath(); x.arc(a, b, R, 0, TAU); x.fill(); } }); const P = pDome(h, WH, .7), p = obj({ foot: pol(fRnd(r), P), h, soft: .5, R: 1.2, rec: .5, squash: .12, snd: 'mochi', crumb: c, parts: [part(polar('ay' + r + h, P, fRnd(r), 56), c, MT.moc, { tex: t, em: .22, b: [0, -h, 0, 0] })] }); return p; };
-O.ufo = ({ r = 2.7, c = '#b9a7ff' } = {}) => { const a = lin(c), b = lin('#6d5bd0'), P = [[0, 0, a], [.5, 0, a], [.62, -.08, a], [.7, -.25, b], [.95, -.52, b], [1, -.62, b], [.94, -.74, b], [.6, -1.0, b], [0, -1.1, b]], L = []; for (let i = 0; i < 10; i++) { const k = i / 10 * TAU; L.push({ x: Math.cos(k) * r * .84, y: -.33, z: Math.sin(k) * r * .84, s: .5, c: lin(['#ffe45c', '#5cf0ff', '#ff7ad1'][i % 3]), g: -2 }); } return obj({ foot: pol(fRnd(r), P), h: 1.1, snd: 'pad', soft: 0, squash: .06, crumb: c, parts: [part(polar('uf' + r + c, P, fRnd(r), 56), WH, MT.met, {}), part(null, WH, MT.moc, { I: instances(domeB(), L), em: 1.4, in2: 1, b: [0, -9, 0, 0] })] }); };
+O.ufo = ({ r = 2.7, c = '#b9a7ff' } = {}) => { const a = lin(c), b = lin('#6d5bd0'), P = [[0, 0, a], [.5, 0, a], [.62, -.08, a], [.7, -.25, b], [.95, -.52, b], [1, -.62, b], [.94, -.74, b], [.6, -1.0, b], [0, -1.1, b]], L = []; for (let i = 0; i < 10; i++) { const k = i / 10 * TAU; L.push({ x: Math.cos(k) * r * .84, y: -.33, z: Math.sin(k) * r * .84, s: .5, c: lin(['#ffe45c', '#5cf0ff', '#ff7ad1'][i % 3]), g: -2 }); } return obj({ foot: pol(fRnd(r), P), h: 1.1, snd: 'plastik', soft: 0, squash: .06, crumb: c, parts: [part(polar('uf' + r + c, P, fRnd(r), 56), WH, MT.met, {}), part(null, WH, MT.moc, { I: instances(domeB(), L), em: 1.4, in2: 1, b: [0, -9, 0, 0] })] }); };
 O.pad = ({ w = 5, end = 0, c = '#e9dfae' } = {}) => {
   const t = cvTex('pad' + end, 512, 512, x => { x.translate(256, 256); x.strokeStyle = end ? '#c98a00' : '#121015'; x.lineJoin = 'miter'; x.miterLimit = 9; const n = 8, tip = i => { const a = i / n * TAU + .12, R = [228, 196, 236, 204][i % 4]; return [Math.cos(a) * R, Math.sin(a) * R]; }; x.lineWidth = 19; x.beginPath(); x.moveTo(...tip(0)); for (let i = 0; i < n; i++) { const a = (i + .5) / n * TAU + .12; x.quadraticCurveTo(Math.cos(a) * 78, Math.sin(a) * 78, ...tip(i + 1)); } x.closePath(); x.stroke(); x.lineWidth = 17; x.beginPath(); x.arc(0, 0, 94, 0, TAU); x.stroke(); if (end) { x.fillStyle = 'rgba(255,196,40,.55)'; x.fill(); } });
   return obj({ foot: rect(w, w), h: 2.1, snd: 'pad', pad: 1, end, ring: 0, crumb: '#ffffff', parts: [part(rbox(w, w, 2.05, .03, WH, 1, 2), c, MT.but, { kd: 4, M: mT(0, -.05, 0) }), part(rbox(w * .82, w * .82, .3, .10, WH, 1, 1.2), mixc(lin(c), WH, .28), MT.pla, { tex: t, rg: 1 })] });
@@ -1279,6 +1279,206 @@ function manzara(W) {
 /* tepedeki ışıklı bitiş kemeri */
 const kemer = (ne, c) => [part(memo('kmr', () => nets(p => { const q = [p[0], p[1] - 2.5], R = Math.hypot(q[0], q[1]); let d = Math.max(Math.hypot(R - 2.25, p[2]) - .24, -q[1]); return Math.min(d, sCap(p, [-2.25, 0, 0], [-2.25, 2.6, 0], .24), sCap(p, [2.25, 0, 0], [2.25, 2.6, 0], .24)); }, [-2.8, -.4, -.5], [2.8, 5.2, .5], .13)), ne, MT.moc, { em: 1.3 }), part(polar('dyl', pSlab(.7), fStar(1.3), 70), c, MT.gla, { em: .5, M: mul(mT(0, 4.9, .34), mX(Math.PI / 2), mT(0, .2, 0), mS(.62, .62, .62)) })];
 
+/* ===== 4,9. DOKUNUŞ: platform sesleri =====
+   Kayan düz ton yok. Her ses, malzemenin gerçekte yaptığı şeyden kurulur:
+   - vur: kısa bir temas, cismin kendi titreşimlerini uyarır (ahşap, tuş, seramik, tok gövde)
+   - kir: öbek öbek gelen yüzlerce minik kırılma (kurabiye, cam şeker, buz, kâğıt)
+   - ez:  ıslak ya da yapışkan yüzeyin takılıp bırakması, yumuşak boşluklardan geçerek (tereyağı, jöle, bal)
+   - kab: suyun içindeki hava kabarcığı; boyu perdesini ve sönümünü belirler (kahve, meyve)
+   - uf:  sıkışan havanın çıkışı (hamur, yastık)
+   Ses iki kanallıdır, tanecikler sağa sola dağılır; sonunda küçük bir odanın ilk yansımaları eklenir. */
+const Dokunus = (() => {
+  const SR = 44100, R = Math.random, W = Math.PI * 2 / SR, ara = (a, b) => a + R() * (b - a), kat = (a, b) => a * Math.pow(b / a, R());
+  const bos = s => { const n = Math.ceil(s * SR); return [new Float32Array(n), new Float32Array(n)]; };
+  const yon = p => { const q = (Math.max(-1, Math.min(1, p)) + 1) * Math.PI / 4; return [Math.cos(q) * 1.414, Math.sin(q) * 1.414]; };
+
+  /* mod: [frekans, sönüm sn, güç] · ct: temas süresi (uzun = yumuşak) · nz: temasın pürüzü */
+  function vur(d, t, mod, o = {}) {
+    const s = t * SR | 0, ct = o.ct || .0006, nz = o.nz ?? .4, a = o.a ?? .5, [gl, gr] = yon(o.p || 0), m = Math.max(3, ct * SR | 0), x = new Float32Array(m); let top = 0, l = 0; if (s < 0) return;
+    for (let i = 0; i < m; i++) { const h = Math.sin(Math.PI * (i + .5) / m); l += (R() * 2 - 1 - l) * .7; x[i] = h * h * (1 - nz + nz * l * 2.4); top += h * h; }
+    for (const [f, tau, g] of mod) {
+      if (f > 15000 || f < 25) continue; const w = W * f, r = Math.exp(-1 / (tau * SR)), c1 = 2 * r * Math.cos(w), c2 = r * r, n = Math.min(d[0].length - s, m + tau * SR * 6.5 | 0), k = a * g / top; let y1 = 0, y2 = 0;
+      for (let i = 0; i < n; i++) { const y = c1 * y1 - c2 * y2 + (i < m ? x[i] * k : 0); y2 = y1; y1 = y; const v = y * Math.sin(w); d[0][s + i] += v * gl; d[1][s + i] += v * gr; }
+    }
+  }
+  /* n: tane · ob: öbek · q: çevrim sayısı (az = kuru, çok = çınlar) · pw: büyüse çoğu tane çok kısık kalır */
+  function kir(d, t0, t1, n, o) {
+    const ob = Array.from({ length: o.ob || 6 }, (_, i) => [i ? t0 + (t1 - t0) * Math.pow(R(), o.cur || 1.6) : t0, i ? Math.pow(R(), .8) : 1]), [q0, q1] = o.q || [1.5, 5], en = o.en ?? .7;
+    for (let i = 0; i < n; i++) {
+      const [bt, bg] = ob[Math.pow(R(), 1.3) * ob.length | 0], t = bt - Math.log(1 - R() * .98) * (o.dag || .016), f = kat(o.f0, o.f1), u = Math.min(1, (t - t0) / (t1 - t0 + .001)), a = o.a * Math.pow(f / 1600, o.par ?? .3) * Math.pow(R(), o.pw || 2.4) * (.35 + .65 * bg) * (1 - (o.fade ?? .5) * u), tau = ara(q0, q1) / f / 2.6;
+      vur(d, t, [[f, tau, 1], [f * ara(1.45, 1.8), tau * .7, .55], [f * ara(2.3, 2.9), tau * .45, .28]], { ct: Math.max(.00012, .32 / f), nz: o.nz ?? .75, a, p: ara(-en, en) });
+    }
+  }
+  /* hz: saniyedeki takılma sayısı [baş, son] · F: boşluklar [f baş, f son, darlık, güç] · zarf(u) */
+  function ez(d, t, dur, o) {
+    const s = t * SR | 0, n = Math.min(dur * SR | 0, d[0].length - s), [h0, h1] = o.hz, at = (o.at || .006) * SR, A = [[], []]; if (n <= 0) return;
+    for (let c = 0; c < 2; c++) {
+      const x = A[c] = new Float32Array(n); let e = 0, l = 0, ns = 0;
+      for (let i = 0; i < n; i++) { const u = i / n, hz = h0 * Math.pow(h1 / h0, u); if (R() < hz / SR) e += (R() < .5 ? -1 : 1) * (.12 + Math.pow(R(), o.pw || 2.2) * 1.6); e *= .80; ns += (R() * 2 - 1 - ns) * .35; l += (e + ns * (o.nef || .02) - l) * (o.yum || .55); const z = Math.min(1, i / at) * (o.zarf ? o.zarf(u) : Math.pow(1 - u, 1.6)); x[i] = l * z; }
+    }
+    const en = o.en ?? .45;
+    for (const [f0, f1, q, g] of o.F) for (let c = 0; c < 2; c++) {
+      const x = A[c], y = d[c], z = d[1 - c]; let lo = 0, bp = 0, f = 0, sap = 0, hed = 0;
+      for (let i = 0; i < n; i++) { if ((i & 31) === 0) { if ((i & 1023) === 0) hed = (R() - .5) * (o.oyn ?? .28); sap += (hed - sap) * .05; f = 2 * Math.sin(Math.PI * Math.min(.2, f0 * Math.pow(f1 / f0, i / n) * (1 + sap) / SR)); } lo += f * bp; bp += f * (x[i] - lo - bp / q); const v = bp * g * o.a; y[s + i] += v; z[s + i] += v * en; }
+    }
+  }
+  /* f: perde · gerçek kabarcıkta küçükler tiz ve çabuk söner; yüzeye yaklaşırken perde çok az yükselir */
+  function kab(d, t, f, a, p = 0, xi = .06) {
+    const r = 3 / f, dm = .13 / r + .0072 * Math.pow(r, -1.5), s = t * SR | 0, n = Math.min(d[0].length - s, 6.5 / dm * SR | 0), [gl, gr] = yon(p), at = Math.max(12, SR / f * .5); let ph = 0;
+    for (let i = 0; i < n; i++) { const q = i / SR; ph += W * f * (1 + xi * dm * q); const v = a * Math.exp(-dm * q) * Math.sin(ph) * Math.min(1, i / at); d[0][s + i] += v * gl; d[1][s + i] += v * gr; }
+  }
+  /* yumuşak hava */
+  function uf(d, t, dur, f0, f1, q, a, at = .015, us = 2) {
+    const s = t * SR | 0, n = Math.min(dur * SR | 0, d[0].length - s);
+    for (let c = 0; c < 2; c++) { let lo = 0, bp = 0, l2 = 0; for (let i = 0; i < n; i++) { const u = i / n, f = 2 * Math.sin(Math.PI * Math.min(.2, f0 * Math.pow(f1 / f0, u) / SR)); lo += f * bp; bp += f * (R() * 2 - 1 - lo - bp / q); l2 += (bp - l2) * .5; d[c][s + i] += l2 * a * Math.min(1, i / (at * SR)) * Math.pow(1 - u, us); } }
+  }
+  /* yükselip alçalan yumuşak rüzgâr: takla ve düşüş */
+  function ruz(d, t, dur, f0, fm, f1, q, a, tp = .4, p0 = 0, p1 = 0) {
+    const s = t * SR | 0, n = Math.min(dur * SR | 0, d[0].length - s), st = [[0, 0, 0], [0, 0, 0]];
+    for (let i = 0; i < n; i++) { const u = i / n, f = u < tp ? f0 * Math.pow(fm / f0, u / tp) : fm * Math.pow(f1 / fm, (u - tp) / (1 - tp)), k = 2 * Math.sin(Math.PI * Math.min(.2, f / SR)), z = Math.pow(u < tp ? Math.sin(Math.PI / 2 * u / tp) : Math.cos(Math.PI / 2 * (u - tp) / (1 - tp)), 1.6), g = yon(p0 + (p1 - p0) * u); for (let c = 0; c < 2; c++) { const w = st[c]; w[0] += k * w[1]; w[1] += k * (R() * 2 - 1 - w[0] - w[1] / q); w[2] += (w[1] - w[2]) * .45; d[c][s + i] += w[2] * a * z * g[c]; } }
+  }
+  /* patinin tok gövdesi: her büyük inişin altında, perdesi duyulmayacak kadar kısa */
+  const govde = (d, a, f = 1, t = 0) => vur(d, t, [[ara(74, 88) * f, .026, 1], [ara(138, 160) * f, .017, .6], [ara(235, 280) * f, .010, .3]], { ct: .007, nz: .5, a });
+
+  /* b: 1 iniş, 0 adım, 2 üstünden kalkma */
+  const M = {
+    /* krem gibi ezilme: 500-2000 Hz arası minik ıslak patlamalar */
+    butter: b => {
+      if (b === 2) { const d = bos(.16); ez(d, 0, .14, { hz: [420, 160], F: [[520, 820, 3, 1], [1250, 1900, 3, .6]], a: .5, at: .02 }); return d; }
+      const d = bos(b ? .56 : .26); if (b) govde(d, .50); ez(d, 0, b ? .44 : .2, { hz: [b ? 520 : 420, 110], F: [[640, 430, 2.6, 1], [1280, 860, 3, .85], [2450, 1800, 2.6, .4]], a: .62, at: .012, nef: .03, zarf: u => Math.pow(1 - u, 1.3) * (1 + .5 * Math.sin(u * 9)) });
+      for (let i = 0; i < (b ? 26 : 8); i++) { const f = kat(480, 1750); vur(d, .008 + Math.pow(R(), 1.4) * (b ? .4 : .16), [[f, ara(.003, .007), 1], [f * ara(1.6, 2.1), .0025, .4]], { ct: .0007, nz: .5, a: .55 * Math.pow(R(), 1.8), p: ara(-.6, .6) }); } return d;
+    },
+    /* hamurumsu yumuşacık: tok temas, içinden kaçan hava, hafif yapışma */
+    mochi: b => {
+      if (b === 2) { const d = bos(.15); ez(d, 0, .13, { hz: [420, 150], F: [[480, 820, 2.4, 1], [1100, 1650, 2.4, .6], [2300, 2900, 2, .2]], a: .5, at: .03, yum: .4 }); return d; }
+      const d = bos(b ? .44 : .22); vur(d, 0, [[ara(108, 126), .028, .8], [ara(215, 245), .020, .8], [ara(380, 440), .013, .7], [ara(690, 780), .007, .35]], { ct: .005, nz: .75, a: b ? .44 : .28 });
+      uf(d, .004, b ? .22 : .12, 900, 420, .7, b ? .36 : .24, .014, 2.1); ez(d, .012, b ? .3 : .14, { hz: [330, 80], F: [[560, 390, 2.3, 1], [1180, 820, 2.6, .7], [2300, 1700, 2.2, .24]], a: .56, at: .018, yum: .42 }); return d;
+    },
+    /* sulu, titreyen jöle: ıslak şap, ardından sallandıkça kısılan ezilmeler */
+    jelly: b => {
+      if (b === 2) { const d = bos(.18); ez(d, 0, .15, { hz: [520, 180], F: [[430, 780, 2.4, 1], [980, 1600, 2.6, .8], [2200, 3000, 2.2, .35]], a: .5, at: .025 }); kab(d, .1, kat(620, 940), .07); return d; }
+      const d = bos(b ? .78 : .28); vur(d, 0, [[ara(118, 136), .026, .9], [ara(230, 270), .018, .8], [ara(430, 500), .011, .6]], { ct: .0035, nz: .8, a: b ? .42 : .24 });
+      const sal = b ? [[0, 1, .24], [.2, .42, .2], [.39, .2, .18], [.57, .09, .16]] : [[0, 1, .15]];
+      for (const [t, g, L] of sal) ez(d, t, L, { hz: [620, 140], F: [[560, 340, 2.5, 1], [1180, 760, 2.8, .95], [2400, 1700, 2.4, .5]], a: .62 * g, at: t ? .04 : .006, zarf: u => t ? Math.sin(Math.PI * Math.pow(u, .7)) : Math.pow(1 - u, 1.5) });
+      kir(d, 0, b ? .26 : .13, b ? 34 : 12, { f0: 700, f1: 2600, a: .34, ob: 7, q: [1, 2.4], cur: 1.2 }); for (let i = 0; i < (b ? 16 : 5); i++) kab(d, .01 + Math.pow(R(), 1.7) * (b ? .4 : .15), kat(620, 2100), .13 * Math.pow(R(), 1.5), ara(-.6, .6)); return d;
+    },
+    /* ağır ve yapışkan: seyrek takılan, koyu ezilme; üstünde ince iplik çıtırtısı */
+    honey: b => {
+      if (b === 2) { const d = bos(.26); ez(d, 0, .24, { hz: [260, 80], F: [[430, 700, 2.6, 1], [980, 1600, 2.6, .75], [2300, 3000, 2.4, .3]], a: .6, at: .03, pw: 1.7 }); return d; }
+      const d = bos(b ? .68 : .32); if (b) govde(d, .42, .95); ez(d, 0, b ? .56 : .26, { hz: [b ? 360 : 320, 62], F: [[470, 300, 2.6, 1], [980, 640, 2.7, 1], [2000, 1400, 2.5, .5]], a: .7, at: .016, pw: 1.8, oyn: .4, zarf: u => Math.pow(1 - u, 1.1) });
+      kir(d, .01, b ? .5 : .22, b ? 44 : 15, { f0: 900, f1: 3800, a: .24, ob: 9, q: [1, 2.4], cur: 1.1 }); for (let i = 0; i < (b ? 5 : 2); i++) kab(d, .04 + R() * (b ? .36 : .14), kat(380, 760), .12 * R(), ara(-.4, .4)); return d;
+    },
+    /* fincana dalış: gövde, büyük hava boşluğu, ardından onlarca kabarcık ve damla */
+    liquid: b => {
+      const d = bos(b ? .95 : .4); if (b) { vur(d, 0, [[ara(92, 108), .024, 1], [ara(200, 230), .016, .8], [ara(480, 560), .008, .5]], { ct: .004, nz: .85, a: .40 }); uf(d, .003, .3, 1900, 900, .5, .30, .010, 2.2); uf(d, .02, .5, 3800, 2300, .5, .06, .03, 2.2); kab(d, ara(.035, .05), ara(225, 275), .26, 0, .12); kab(d, ara(.09, .13), ara(310, 400), .16, .2, .12); }
+      else uf(d, 0, .2, 1700, 900, .5, .16, .025, 2);
+      kir(d, .004, b ? .34 : .16, b ? 60 : 22, { f0: 700, f1: 3800, a: .34, ob: b ? 9 : 5, q: [.9, 2.2], pw: 2.2, cur: 1.3 });
+      const n = b ? 120 : 34; for (let i = 0; i < n; i++) { const u = Math.pow(R(), 1.9), f = 520 * Math.pow(8, Math.pow(R(), 1.1)); kab(d, (b ? .03 : .005) + u * (b ? .72 : .28), f, .24 * Math.pow(R(), 1.6) * Math.pow(520 / f, .45) * (1 - .55 * u), ara(-.75, .75), ara(.02, .1)); } return d;
+    },
+    /* buzlu içecek: aynı dalış, küpler birbirine ve bardağa dokunur */
+    buzlu: b => { const d = M.liquid(b); for (let i = 0; i < (b ? 5 : 2); i++) { const f = ara(1250, 1900), T = ara(.014, .024); vur(d, .05 + Math.pow(R(), 1.2) * (b ? .42 : .2), [[f, T, 1], [f * ara(1.55, 1.75), T * .7, .7], [f * ara(2.4, 2.8), T * .4, .35], [420, .006, .5]], { ct: .0004, nz: .5, a: .2 * ara(.35, 1), p: ara(-.7, .7) }); } return d; },
+    /* sulu lif: karpuz ısırığı gibi gevrek kopuş, hemen ardından ıslaklık */
+    juice: b => {
+      const d = bos(b ? .54 : .27); if (b) govde(d, .40); kir(d, 0, b ? .24 : .12, b ? 95 : 32, { f0: 650, f1: 6000, a: .8, ob: b ? 8 : 4, q: [.9, 2.6], pw: 2.2, dag: .012, par: .4 });
+      ez(d, .012, b ? .36 : .17, { hz: [480, 120], F: [[700, 500, 2.6, 1], [1500, 1050, 3, .7], [2900, 2200, 2.6, .35]], a: .46, at: .015 }); for (let i = 0; i < (b ? 15 : 5); i++) kab(d, .02 + Math.pow(R(), 1.5) * (b ? .36 : .15), kat(620, 2400), .16 * R(), ara(-.6, .6)); return d;
+    },
+    /* dolgun meyve: daha çok ezilme, az gevreklik */
+    juicy: b => {
+      if (b === 2) return M.butter(2); const d = bos(b ? .58 : .28); if (b) govde(d, .46); ez(d, 0, b ? .42 : .2, { hz: [460, 100], F: [[520, 340, 3, 1], [1150, 760, 3.2, .85], [2500, 1700, 2.8, .32]], a: .62, at: .01 });
+      kir(d, 0, b ? .2 : .1, b ? 45 : 15, { f0: 700, f1: 2800, a: .55, ob: 5, q: [.9, 2.4], dag: .012 }); for (let i = 0; i < (b ? 20 : 6); i++) kab(d, .015 + Math.pow(R(), 1.5) * (b ? .4 : .16), kat(420, 1900), .2 * R(), ara(-.6, .6)); return d;
+    },
+    /* üzüm tanesi: zarın patlaması ve içinden çıkan su */
+    uzum: () => { const d = bos(.24), f = ara(620, 880); vur(d, 0, [[f, .0055, 1], [f * 1.9, .0035, .5], [f * 3.4, .002, .3], [190, .010, .6]], { ct: .0005, nz: .7, a: .6 }); ez(d, .004, .13, { hz: [420, 130], F: [[760, 480, 3, 1], [1650, 1100, 3, .6]], a: .42, at: .008 }); for (let i = 0; i < 7; i++) kab(d, .01 + R() * .1, kat(650, 2300), .16 * R(), ara(-.5, .5)); return d; },
+    /* sünger hamur, kek: hava kaçar, yüzeydeki şeker hafifçe çıtırdar */
+    hamur: b => {
+      if (b === 2) { const d = bos(.16); uf(d, 0, .15, 420, 820, .7, .3, .06, 1.4); return d; }
+      const d = bos(b ? .44 : .22); vur(d, 0, [[ara(96, 112), .026, .8], [ara(190, 220), .018, .8], [ara(340, 400), .011, .6], [ara(600, 700), .006, .3]], { ct: .006, nz: .75, a: b ? .42 : .24 }); uf(d, .005, b ? .28 : .15, 980, 430, .6, b ? .46 : .30, .020, 1.9); uf(d, .01, b ? .2 : .1, 2100, 1200, .6, .08, .02, 2);
+      kir(d, .003, b ? .28 : .13, b ? 80 : 26, { f0: 850, f1: 4300, a: .44, ob: 8, q: [.9, 2.4], pw: 2.5 }); return d;
+    },
+    /* makaron: yumurta kabuğu inceliğinde kabuk, altında yumuşak dolgu */
+    makaron: b => { if (b === 2) return M.hamur(2); const d = bos(b ? .46 : .24); vur(d, 0, [[ara(100, 118), .024, 1], [ara(200, 230), .016, .7]], { ct: .006, nz: .7, a: b ? .46 : .26 }); kir(d, 0, b ? .24 : .12, b ? 90 : 30, { f0: 1100, f1: 8000, a: .62, ob: b ? 9 : 4, q: [1, 3], pw: 2.5, dag: .011, par: .5 }); uf(d, .012, b ? .2 : .1, 560, 300, .8, .2, .02, 2); return d; },
+    /* kuru kırılma: birkaç büyük kopuş, ardından dökülen kırıntı */
+    cookie: b => {
+      const d = bos(b ? .60 : .28), n = b ? 8 : 3; if (b) govde(d, .42);
+      for (let i = 0; i < n; i++) { const t = i ? Math.pow(R(), 1.5) * (b ? .2 : .08) : .001, g = i ? Math.pow(R(), 1.2) : 1, f = ara(.85, 1.2); vur(d, t, [[430 * f, .0075, 1], [ara(780, 960) * f, .0055, .95], [ara(1500, 1800) * f, .0035, .7], [ara(2700, 3300) * f, .002, .5]], { ct: .00045, nz: .92, a: .62 * g, p: ara(-.5, .5) }); }
+      kir(d, 0, b ? .34 : .16, b ? 150 : 48, { f0: 900, f1: 9500, a: .80, ob: b ? 12 : 5, q: [.9, 3.2], pw: 2.6, dag: .014, par: .6 }); kir(d, .08, b ? .52 : .24, b ? 50 : 14, { f0: 1900, f1: 9000, a: .24, ob: 9, q: [.9, 2.4], pw: 2, cur: 1, par: .5 }); return d;
+    },
+    /* çikolata karesi: tok ve temiz tek "çıt" */
+    cikolata: b => { const d = bos(b ? .4 : .2), g = ara(.92, 1.1); if (b) govde(d, .42); for (const [t, a] of b ? [[0, 1], [ara(.025, .05), .55], [ara(.07, .12), .28]] : [[0, 1]]) { const h = g * ara(.9, 1.12); vur(d, t, [[560 * h, .009, .8], [1060 * h, .0075, 1], [1980 * h, .005, .7], [3350 * h, .003, .4]], { ct: .0004, nz: .75, a: .6 * a, p: ara(-.3, .3) }); } kir(d, .002, b ? .2 : .08, b ? 45 : 12, { f0: 1300, f1: 7800, a: .46, ob: 5, q: [1, 2.8], dag: .01, par: .5 }); return d; },
+    /* ince cam şeker: kuru çatlak, minik parçaların kısa çınlaması */
+    glass: b => {
+      const d = bos(b ? .62 : .3); if (b) govde(d, .34, 1.1); for (let i = 0; i < (b ? 5 : 2); i++) { const h = ara(.85, 1.2); vur(d, i ? Math.pow(R(), 1.4) * .13 : .001, [[760 * h, .006, .7], [1750 * h, .005, 1], [3100 * h, .0035, .8], [5200 * h, .002, .4]], { ct: .00025, nz: .85, a: .5 * (i ? R() : 1), p: ara(-.5, .5) }); }
+      kir(d, 0, b ? .32 : .15, b ? 120 : 40, { f0: 1700, f1: 8600, a: .60, ob: b ? 10 : 5, q: [2.5, 10], pw: 2.7, nz: .55, dag: .02, par: .5 });
+      for (let i = 0; i < (b ? 9 : 2); i++) { const f = kat(2100, 4300), T = ara(.012, .032); vur(d, .015 + Math.pow(R(), 1.2) * (b ? .34 : .14), [[f, T, 1], [f * ara(1.52, 1.68), T * .6, .6], [f * ara(2.2, 2.5), T * .35, .3]], { ct: .00025, nz: .3, a: .11 * ara(.4, 1), p: ara(-.8, .8) }); } return d;
+    },
+    /* buz: tok yarılma, camdan daha pes ve kısa; altında kırağı hışırtısı */
+    ice: b => {
+      const d = bos(b ? .56 : .26); if (b) govde(d, .42); for (let i = 0; i < (b ? 5 : 2); i++) { const h = ara(.82, 1.2); vur(d, i ? Math.pow(R(), 1.3) * (b ? .17 : .07) : .001, [[470 * h, .010, .8], [1080 * h, .008, 1], [2150 * h, .0055, .8], [3700 * h, .003, .45]], { ct: .0003, nz: .75, a: .6 * (i ? Math.pow(R(), .9) : 1), p: ara(-.5, .5) }); }
+      kir(d, 0, b ? .34 : .16, b ? 150 : 50, { f0: 1100, f1: 9200, a: .66, ob: b ? 10 : 5, q: [1.4, 5.5], pw: 2.6, dag: .016, par: .6 }); return d;
+    },
+    /* taze kar: yavaşça sıkışan, gıcır gıcır "hrrş" */
+    snow: b => {
+      const L = b ? .40 : .24, d = bos(L + .08), z = u => Math.pow(Math.sin(Math.PI * Math.pow(u, .55)), 1.2) * (1 - .35 * u); if (b) govde(d, .34);
+      ez(d, 0, L, { hz: [b ? 2600 : 2100, 900], F: [[560, 440, 1.5, .8], [1250, 1000, 1.6, 1], [2700, 2100, 1.5, .75], [4600, 3800, 1.4, .3]], a: .40, at: .02, pw: 3.2, yum: .8, en: .25, zarf: z }); kir(d, .01, L * .85, b ? 90 : 40, { f0: 900, f1: 6500, a: .46, ob: b ? 14 : 8, q: [.9, 2.2], pw: 2.2, cur: 1, fade: .3, par: .5 }); return d;
+    },
+    /* hediye paketi: oyuk karton kutu ve üstündeki kâğıdın buruşması */
+    paper: b => {
+      const d = bos(b ? .62 : .3); vur(d, 0, [[ara(118, 134), .032, 1], [ara(215, 245), .024, .8], [ara(355, 400), .015, .55], [620, .007, .3]], { ct: .003, nz: .6, a: b ? .34 : .17 });
+      kir(d, .002, b ? .42 : .2, b ? 190 : 65, { f0: 800, f1: 10500, a: .92, ob: b ? 15 : 7, q: [1, 3.8], pw: 2.7, cur: 1.1, dag: .018, fade: .5, par: .7 }); uf(d, .01, b ? .3 : .15, 2600, 1500, .6, .035, .05, 1.5); return d;
+    },
+    /* yumuşak yaylı tuş: dibe vuruş ("tok"), geri gelişte ince bir "tık" */
+    key: () => {
+      const d = bos(.2), g = ara(.94, 1.07); vur(d, 0, [[186 * g, .015, .55], [352 * g, .013, .85], [690 * g, .009, 1], [1290 * g, .006, .85], [2300 * g, .0038, .9], [3700 * g, .0024, .6]], { ct: .00045, nz: .6, a: .58 });
+      kir(d, 0, .012, 9, { f0: 1500, f1: 6000, a: .5, ob: 2, q: [1, 2.4], dag: .003 }); const t = ara(.075, .1); vur(d, t, [[430 * g, .008, .5], [1020 * g, .006, .8], [2100 * g, .0035, .8], [3500 * g, .002, .4]], { ct: .0004, nz: .65, a: .17 }); return d;
+    },
+    /* silikon baloncuk: kısacık boşluk sesi, sonra kubbenin yerine oturması */
+    pop: () => {
+      const d = bos(.17), f = ara(470, 620); vur(d, 0, [[f, .0065, 1], [f * 1.62, .0048, .8], [f * 2.7, .003, .5], [f * .42, .012, .5]], { ct: .0007, nz: .65, a: .7 }); vur(d, 0, [[1700, .0022, .8], [2900, .0015, .5]], { ct: .0003, nz: .9, a: .3 });
+      vur(d, ara(.032, .046), [[f * .82, .005, 1], [f * 1.5, .0035, .7], [f * 2.6, .002, .4]], { ct: .0008, nz: .7, a: .17 }); return d;
+    },
+    /* paket balonu: ince filmin keskin ama küçük patlaması, naylon hışırtısı */
+    bubble: () => {
+      const d = bos(.18), f = ara(850, 1250); vur(d, 0, [[f, .0045, 1], [f * 1.7, .0032, .7], [f * 2.9, .002, .45], [250, .008, .55]], { ct: .00028, nz: .85, a: .72 }); kir(d, .004, .11, 16, { f0: 1500, f1: 5000, a: .2, ob: 4, q: [.9, 2.2], pw: 1.8 }); return d;
+    },
+    /* ahşap parça: çubuk titreşimleri; büyük inişte komşu parçalar da tıkırdar */
+    wood: b => {
+      const d = bos(b ? .36 : .18), t = (s, a, p) => { const f = ara(400, 570); vur(d, s, [[f * .47, .011, .55], [f, .0125, 1], [f * 1.63, .008, .45], [f * 2.71, .0065, .7], [f * 5.1, .0035, .34]], { ct: .00045, nz: .6, a, p }); };
+      if (b) govde(d, .34); t(0, b ? .58 : .5, 0); if (b) for (let i = 0; i < 5; i++) t(.018 + Math.pow(R(), 1.2) * .15, .34 * Math.pow(R(), 1.2) * (1 - i * .1), ara(-.6, .6)); kir(d, 0, b ? .13 : .05, b ? 30 : 10, { f0: 1000, f1: 3800, a: .3, ob: 3, q: [1, 2.6] }); return d;
+    },
+    /* plastik blok */
+    plastik: b => { const d = bos(b ? .28 : .15), t = (s, a, p) => { const g = ara(.88, 1.14); vur(d, s, [[310 * g, .010, .7], [820 * g, .008, 1], [1560 * g, .005, .7], [2900 * g, .003, .35]], { ct: .0005, nz: .5, a, p }); }; if (b) govde(d, .36); t(0, .55, 0); if (b) for (let i = 0; i < 4; i++) t(.015 + R() * .11, .26 * R(), ara(-.6, .6)); return d; },
+    /* dolgun yastık: sadece kumaş ve tok gövde */
+    pad: b => { const d = bos(b ? .3 : .15); vur(d, 0, [[ara(84, 96), .026, .55], [ara(165, 190), .019, .75], [ara(310, 360), .013, .9], [ara(560, 650), .008, .7]], { ct: .006, nz: .65, a: b ? .5 : .3 }); uf(d, .002, b ? .17 : .09, 860, 380, .6, b ? .3 : .2, .01, 2.4); return d; },
+    jump: () => { const d = bos(.18); ruz(d, 0, .16, 420, 1100, 800, .7, .3, .55); return d; },
+    /* takla: tüylerin havayı süpürüşü, soldan sağa iki yumuşak dönüş */
+    takla: () => { const d = bos(.46), s = R() < .5 ? 1 : -1; ruz(d, 0, .26, 380, 1500, 700, .8, .34, .5, -.5 * s, .5 * s); ruz(d, .17, .27, 520, 1250, 420, .8, .22, .45, .5 * s, -.4 * s); return d; },
+    /* düşüş: uzaklaşan rüzgâr */
+    puf: () => { const d = bos(.75); ruz(d, 0, .72, 700, 1100, 260, .7, .34, .25); ruz(d, 0, .5, 2000, 2400, 1200, .6, .06, .3); return d; }
+  };
+  /* ses: hedef yükseklik farkı dB · alt: gereksiz uğultuyu kes · ust: sertliği yumuşat · oda: yansıma */
+  const AYAR = { butter: [0], mochi: [-.5], jelly: [0], honey: [-.5], liquid: [-1.5], buzlu: [-1.5], juice: [0, 45, 11000], juicy: [0], uzum: [-1], hamur: [-.5, 45, 11000], makaron: [0, 45, 12000], cookie: [.5, 45, 13000], cikolata: [-1, 45, 11000], glass: [-1, 60, 10000], ice: [0, 50, 12000], snow: [-1, 60, 8500], paper: [-.5, 45, 13000], key: [-1.5, 50, 10000], pop: [-1], bubble: [-1.5, 60, 9000], wood: [-2], plastik: [-1.5], pad: [-5.5, 40, 5000], jump: [-8, 90, 4500], takla: [-5, 90, 5000], puf: [-5, 80, 4500] };
+  const HEDEF = -18;
+  /* telefon hoparlöründe duyulan bölgeye (330 Hz üstü) göre yükseklik */
+  function yukseklik(d) { let en = 0; const h = SR * .08 | 0, n = d[0].length, g = new Float32Array(n); for (const x of d) { let l = 0, m = 0; for (let i = 0; i < n; i++) { l += (x[i] - l) * .0457; m += (x[i] - l - m) * .0457; const v = x[i] - l - m; g[i] += v * v / 2; } } let q = 0; for (let i = 0; i < n; i++) { q += g[i]; if (i >= h) q -= g[i - h]; if (q > en) en = q; } return 10 * Math.log10(en / h + 1e-12); }
+  function bitir(k, d, b) {
+    const [db = 0, alt = 45, ust = 9000] = AYAR[k] || [], n0 = d[0].length, yan = [.0071, .0113, .0167, .0229, .0307, .0411], gc = [.15, .13, .10, .08, .055, .04], n = n0 + (.05 * SR | 0), c = [new Float32Array(n), new Float32Array(n)], a1 = 1 - Math.exp(-W * alt), a2 = 1 - Math.exp(-W * ust), a3 = 1 - Math.exp(-W * 3200);
+    for (let q = 0; q < 2; q++) { const x = d[q]; let l = 0, l2 = 0, u = 0, w = 0; for (let i = 0; i < n0; i++) { l += (x[i] - l) * a1; l2 += (x[i] - l - l2) * a1; u += (x[i] - l - l2 - u) * a2; w += (u - w) * a2; x[i] = w; } }
+    for (let q = 0; q < 2; q++) { const x = d[q]; let l = 0; for (let i = 0; i < n0; i++) { l += (x[i] - l) * a3; c[q][i] += x[i]; for (let j = 0; j < 6; j++) { const s = i + ((yan[j] * (q ? 1.07 : 1)) * SR | 0); if (s < n) c[j & 1 ? q : 1 - q][s] += l * gc[j]; } } }
+    const g = Math.pow(10, (HEDEF + db - yukseklik(c)) / 20), son = SR * .012 | 0; for (const x of c) for (let i = 0; i < n; i++) { let v = x[i] * g; const m = Math.abs(v); if (m > .6) v = Math.sign(v) * (.6 + .34 * Math.tanh((m - .6) / .34)); x[i] = v * Math.min(1, (n - i) / son); } return c;
+  }
+  /* piyano: keçe çekiç, hafif uyumsuz üst sesler, iki aşamalı sönüm, iki tel · ksilofon: ahşap çubuk ve altındaki boru */
+  function nota(k, f) {
+    if (k === 'xylo') { const d = bos(1.5), T = .42 * Math.pow(262 / f, .55); vur(d, 0, [[f, T, 1], [f * 1.002, T * .55, .35], [f * 3.98, T * .16, .26], [f * 9.3, T * .05, .10]], { ct: .0011, nz: .12, a: .6 }); vur(d, 0, [[f * .5 + 120, .010, .5], [820, .005, .5], [1500, .003, .3]], { ct: .0009, nz: .7, a: .09 }); return bitirNota(d); }
+    const d = bos(2.6), P = []; for (let n = 1; n <= 14 && n * f < 7000; n++) { const g = Math.abs(Math.sin(Math.PI * n * .127)) / Math.pow(n, .75) * Math.exp(-n * f / 1500), T = 1.15 * Math.pow(262 / f, .4) / (1 + .28 * (n - 1)), q = n * f * Math.sqrt(1 + .00035 * n * n); P.push([q, T * .42, g], [q * (1 + .0005 * ara(.6, 1.3)), T, g * .42]); }
+    vur(d, 0, P, { ct: .0035, nz: .05, a: 1.4 }); vur(d, 0, [[145, .020, 1], [310, .012, .6], [690, .006, .25]], { ct: .004, nz: .8, a: .06 }); return bitirNota(d);
+  }
+  function bitirNota(d) { const n = d[0].length, x = new Float32Array(n); let m = 0; for (let i = 0; i < n; i++) { x[i] = d[0][i] + d[1][i]; m = Math.max(m, Math.abs(x[i])); } const s = SR * .25 | 0; for (let i = 0; i < n; i++) x[i] *= .8 / m * Math.min(1, (n - i) / s); return x; }
+  const uret = (k, b) => bitir(k, M[k](b), b);
+  /* üstünden kalkınca yapışma sesi veren malzemeler */
+  const KALK = new Set(['butter', 'mochi', 'jelly', 'honey', 'juicy', 'hamur', 'makaron']);
+  return { M, uret, nota, yukseklik, KALK };
+})();
+
 /* ===== 5. SES: bütün efektler ve müzik burada sıfırdan üretilir ===== */
 const Ses = (() => {
   let ac, master, sfx, mus, rev, revG, musF, ready = false; const SR = 44100, bank = {}, R = Math.random;
@@ -1294,41 +1494,33 @@ const Ses = (() => {
       for (let k = 0; k < len && s + k < d.length; k++) { const e = Math.exp(-3.2 * k / (L * SR)) * Math.min(1, k / 6); l += (R() * 2 - 1 - l) * Math.min(1, f / 9000 + .1); d[s + k] += a * e * (Math.sin(w * k + ph) * (1 - nz) + l * nz * 1.5); }
     }
   }
-  /* kayan ton: sünger, lastik, baloncuk */
+  /* kısa tok vuruş için kayan ton */
   function chirp(d, t, f0, f1, dur, a, o = {}) { let ph = 0; const s = t * SR | 0, n = dur * SR | 0; for (let k = 0; k < n && s + k < d.length; k++) { const u = k / n, f = f0 * Math.pow(f1 / f0, Math.pow(u, o.c || 1)) * (1 + (o.vib || 0) * Math.sin(TAU * (o.vf || 30) * k / SR)); ph += TAU * f / SR; const e = Math.min(1, k / (SR * (o.at || .003))) * Math.pow(1 - u, o.dc || 2); d[s + k] += a * e * (Math.sin(ph) + (o.h2 || 0) * Math.sin(2 * ph) + (o.h3 || 0) * Math.sin(3 * ph)); } }
-  /* bant geçiren gürültü: ezilme, hışırtı */
-  function hiss(d, t, dur, f0, f1, q, a, am = 0) { let lo = 0, bp = 0, g = .5, gt = .5; const s = t * SR | 0, n = dur * SR | 0; for (let k = 0; k < n && s + k < d.length; k++) { const u = k / n, f = 2 * Math.sin(Math.PI * Math.min(.22, f0 * Math.pow(f1 / f0, u) / SR)), x = R() * 2 - 1; lo += f * bp; const hi = x - lo - bp / q; bp += f * hi; if (k % 330 === 0) gt = am ? Math.pow(R(), 2) * 1.6 : 1; g += (gt - g) * .02; const e = Math.min(1, k / (SR * .008)) * Math.pow(1 - u, 1.7); d[s + k] += bp * a * e * (am ? lerp(1, g, am) : 1); } }
   const thump = (d, t, f, a, dur = .09) => chirp(d, t, f * 1.6, f, dur, a, { dc: 2.4, c: .4 });
 
-  /* --- malzemeler (b: 1 iniş, 0 adım) --- */
+  /* çatlayan kabuk (tereyağı, mum); diğer bütün malzemeler Dokunus'ta */
   const V = {
-    wax: b => { const d = N(b ? .62 : .3); grains(d, b ? 210 : 70, { t0: 0, t1: b ? .5 : .22, f0: 1300, f1: 11500, c0: 1.5, c1: 6, a: .5, cur: 1.7 }); grains(d, b ? 16 : 4, { t0: 0, t1: b ? .3 : .14, f0: 600, f1: 2200, c0: 2, c1: 5, a: .7, nz: .7 }); if (b) thump(d, 0, 105, .07); return d; },
-    butter: b => { const d = N(b ? .72 : .34); grains(d, b ? 170 : 60, { t0: .01, t1: b ? .55 : .24, f0: 230, f1: 2700, c0: 2, c1: 6, a: .34, cur: 1.25, nz: .35 }); hiss(d, 0, b ? .55 : .24, 420, 900, 1.6, .20, .8); for (let i = 0; i < (b ? 7 : 2); i++) chirp(d, .03 + R() * (b ? .4 : .14), 300 + R() * 300, 620 + R() * 500, .022 + R() * .03, .13); if (b) thump(d, 0, 92, .13, .12); return d; },
-    key: b => { const d = N(.16); thump(d, 0, 104 + R() * 26, .34, .05); for (const t of [0, .036 + R() * .018]) { grains(d, 9, { t0: t, t1: t + .006, f0: 1100, f1: 8000, c0: 3, c1: 9, a: t ? .8 : 1.3, pw: 1, nz: .5 }); chirp(d, t, 1900 + R() * 500, 1700, .018, .16, { at: .0004 }); } chirp(d, 0, 320, 260, .04, .26, { at: .001 }); return d; },
-    pop: b => { const d = N(.12), f = 430 + R() * 190; chirp(d, 0, f, f * 2.1, .042, .62, { h2: .5, h3: .3, dc: 1.4, at: .0008 }); grains(d, 10, { t0: 0, t1: .008, f0: 1500, f1: 7000, a: .3, pw: 1 }); thump(d, 0, 120, .3, .05); return d; },
-    bubble: b => { const d = N(.13); grains(d, 26, { t0: 0, t1: .006, f0: 900, f1: 9000, c0: 1.5, c1: 4, a: 1.5, pw: 1, nz: .7 }); thump(d, 0, 120 + R() * 90, .34, .045); grains(d, 12, { t0: .008, t1: .07, f0: 1200, f1: 6500, a: .13 }); return d; },
-    mochi: b => { const d = N(b ? .5 : .26); thump(d, 0, 88, b ? .26 : .12, .14); const f = 330 + R() * 130; chirp(d, .015, f, f * (b ? 2.7 : 1.9), b ? .20 : .11, b ? .34 : .2, { h2: .35, h3: .12, vib: .02, vf: 44, dc: 1.5, at: .02 }); hiss(d, 0, b ? .3 : .15, 300, 760, 2, .15, .5); grains(d, b ? 40 : 14, { t0: 0, t1: .26, f0: 260, f1: 1500, a: .16 }); return d; },
-    jelly: b => { const d = N(b ? .95 : .34); chirp(d, 0, 92, 66, b ? .8 : .28, b ? .24 : .1, { vib: .16, vf: 7.5, h2: .7, dc: 1.6, at: .008 }); const n = b ? 9 : 3; for (let i = 0; i < n; i++) { const u = i / n, f = 3600 * Math.pow(.17, u) * (.85 + R() * .3); chirp(d, .01 + u * (b ? .38 : .12), f, f * .62, .045 + u * .03, .20 + .14 * u, { at: .004 }); } hiss(d, 0, b ? .34 : .16, 700, 330, 2.6, .20, .9); for (let i = 0; i < (b ? 6 : 2); i++) chirp(d, R() * (b ? .4 : .12), 260 + R() * 240, 520 + R() * 420, .04, .13); return d; },
-    glass: b => { const d = N(b ? .8 : .34); grains(d, b ? 150 : 46, { t0: 0, t1: b ? .42 : .18, f0: 2300, f1: 12500, c0: 4, c1: 18, a: .36, cur: 1.9, nz: .35 }); for (let i = 0; i < (b ? 11 : 3); i++) { const f = exr(2600, 7600); chirp(d, R() * (b ? .3 : .12), f, f, .07 + R() * .2, .05 + R() * .05, { at: .0006, dc: 3.2 }); } hiss(d, 0, b ? .22 : .1, 2600, 5200, 1.2, .16, .9); return d; },
-    cookie: b => { const d = N(b ? .56 : .28); grains(d, b ? 95 : 32, { t0: 0, t1: b ? .42 : .18, f0: 360, f1: 1500, c0: 1, c1: 3.4, a: .75, nz: .85, cur: 1.5 }); grains(d, b ? 80 : 26, { t0: 0, t1: b ? .45 : .2, f0: 1800, f1: 6500, c0: 1, c1: 3, a: .4, nz: .8 }); if (b) thump(d, 0, 120, .09); return d; },
-    liquid: b => { const d = N(b ? 1.0 : .42); if (b) { chirp(d, 0, 240, 95, .13, .55, { dc: 1.5 }); hiss(d, .015, .6, 5200, 3000, .7, .15, .7); } hiss(d, 0, b ? .4 : .28, 900, 1700, 1.4, .15, .7); for (let i = 0; i < (b ? 13 : 5); i++) { const f = 300 + R() * 620; chirp(d, .04 + R() * (b ? .6 : .24), f, f * (1.6 + R()), .02 + R() * .05, .15, { at: .003 }); } return d; },
-    wood: b => { const d = N(.2), f = 210 + R() * 130; chirp(d, 0, f * 1.15, f, .075, .6, { h2: .3, at: .0008, dc: 2.8 }); chirp(d, 0, f * 2.76, f * 2.7, .04, .25, { at: .0006, dc: 3 }); grains(d, b ? 22 : 9, { t0: 0, t1: b ? .06 : .02, f0: 1400, f1: 3600, c0: 2, c1: 5, a: .35 }); return d; },
-    snow: b => { const d = N(b ? .55 : .3); grains(d, b ? 420 : 170, { t0: 0, t1: b ? .42 : .2, f0: 700, f1: 5200, c0: 1, c1: 3, a: .30, cur: 1.1, nz: .8, fade: .5 }); hiss(d, 0, b ? .4 : .2, 1500, 850, 1.1, .20, .85); grains(d, 16, { t0: 0, t1: .2, f0: 240, f1: 560, c0: 2, c1: 4, a: .3 }); return d; },
-    ice: b => { const d = N(b ? .8 : .3); grains(d, b ? 80 : 24, { t0: 0, t1: b ? .32 : .13, f0: 1800, f1: 9500, c0: 3, c1: 10, a: .55, cur: 2 }); if (b) { chirp(d, .01, 2700, 520, .32, .10, { c: .35, dc: 2.6 }); chirp(d, .07, 1900, 430, .28, .06, { c: .35, dc: 2.6 }); thump(d, 0, 130, .06); } return d; },
-    honey: b => { const d = N(b ? .72 : .36); hiss(d, 0, b ? .5 : .26, 620, 260, 2.8, .30, .9); grains(d, b ? 90 : 34, { t0: 0, t1: b ? .5 : .24, f0: 180, f1: 1500, c0: 2, c1: 6, a: .32, nz: .25 }); for (let i = 0; i < (b ? 8 : 3); i++) { const f = 480 + R() * 420; chirp(d, R() * (b ? .5 : .2), f, f * .42, .035 + R() * .04, .16); } if (b) thump(d, 0, 92, .14, .12); return d; },
-    paper: b => { const d = N(b ? .6 : .3); for (let i = 0; i < (b ? 7 : 3); i++) { const t = R() * (b ? .4 : .16); grains(d, 34, { t0: t, t1: t + .05 + R() * .05, f0: 1700, f1: 9500, c0: 1, c1: 3, a: .34, nz: .85, cur: 1 }); } if (b) thump(d, 0, 110, .015); return d; },
-    juice: b => { const d = N(b ? .66 : .32); grains(d, b ? 90 : 30, { t0: 0, t1: b ? .34 : .16, f0: 800, f1: 4200, c0: 1, c1: 3.4, a: .55, nz: .75, cur: 1.6 }); hiss(d, .02, b ? .45 : .2, 800, 460, 2, .24, .9); for (let i = 0; i < (b ? 8 : 3); i++) { const f = 420 + R() * 500; chirp(d, .03 + R() * (b ? .4 : .16), f, f * 1.8, .03, .13); } if (b) thump(d, 0, 105, .08); return d; },
-    juicy: b => { const a = V.butter(b), c = V.juice(b), d = N(b ? .72 : .34); for (let i = 0; i < d.length; i++) d[i] = (a[i] || 0) * .8 + (c[i] || 0) * .45; return d; },
-    pad: b => { const d = N(b ? .3 : .13); thump(d, 0, 128, b ? .5 : .28, .07); grains(d, 10, { t0: 0, t1: .012, f0: 700, f1: 2600, a: .2 }); return d; },
-    jump: () => { const d = N(.16); chirp(d, 0, 250, 460, .10, .16, { at: .012, dc: 1.4 }); hiss(d, 0, .12, 700, 1500, .9, .06); return d; },
-    takla: () => { const d = N(.42); hiss(d, 0, .34, 380, 2600, 1.1, .26); chirp(d, .0, 330, 880, .16, .15, { at: .02, dc: 1.3 }); chirp(d, .10, 520, 1240, .16, .10, { at: .02, dc: 1.5 }); return d; },
-    puf: () => { const d = N(.7); hiss(d, 0, .65, 420, 1500, .8, .22); chirp(d, .05, 620, 300, .4, .07, { dc: 1.4 }); return d; }
+    wax: b => { const d = N(b ? .62 : .3); grains(d, b ? 210 : 70, { t0: 0, t1: b ? .5 : .22, f0: 1300, f1: 11500, c0: 1.5, c1: 6, a: .5, cur: 1.7 }); grains(d, b ? 16 : 4, { t0: 0, t1: b ? .3 : .14, f0: 600, f1: 2200, c0: 2, c1: 5, a: .7, nz: .7 }); if (b) thump(d, 0, 105, .07); return d; }
   };
   /* notalar */
-  const tone = { piano: [3.6, [[1, 1, 1], [2, .42, 1.5], [3, .17, 2.1], [4, .09, 2.8], [5, .04, 3.6]], .006, 1.25], kutu: [2.6, [[1, 1, 1], [3.01, .28, 2.4], [5.4, .13, 5], [8.9, .04, 8]], .002, 2.1], xylo: [1.1, [[1, 1, 1], [3.98, .34, 3.2], [9.4, .09, 7]], .0012, 5.4] };
+  const tone = { piano: [3.6, [[1, 1, 1], [2, .42, 1.5], [3, .17, 2.1], [4, .09, 2.8], [5, .04, 3.6]], .006, 1.25], kutu: [2.6, [[1, 1, 1], [3.01, .28, 2.4], [5.4, .13, 5], [8.9, .04, 8]], .002, 2.1] };
   function toneBuf(k) { const [len, P, at, dc] = tone[k], d = N(len), f = 261.63; for (const [m, a, x] of P) for (let i = 0; i < d.length; i++) { const t = i / SR; d[i] += a * .5 * Math.sin(TAU * f * m * t * (1 + m * m * .00006)) * Math.exp(-t * dc * x) * Math.min(1, t / at); } if (k === 'piano') { let l = 0; for (let i = 0; i < 900; i++) { l += (R() * 2 - 1 - l) * .12; d[i] += l * .10 * (1 - i / 900); } } const e = SR * .05; for (let i = 0; i < e; i++) d[d.length - 1 - i] *= i / e; return d; }
   function toBuf(d, pk, clean) { let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); const b = ac.createBuffer(1, d.length, SR), c = b.getChannelData(0), g = 1.9 / (m || 1), h = pk / Math.tanh(1.9); const n = d.length; for (let i = 0; i < n; i++) c[i] = (clean ? d[i] / m * pk : Math.tanh(d[i] * g) * h) * Math.min(1, (n - i) / 300); return b; }
-  function get(k, b) { const id = k + (b ? 1 : 0); if (!bank[id]) bank[id] = Array.from({ length: k === 'jump' || k === 'puf' || k === 'takla' ? 2 : 5 }, () => toBuf(V[k](b), .8)); return bank[id]; }
+  /* sesler tek tek, oyunu bekletmeden hazırlanır: her malzemenin birkaç farklı hâli olur ki aynı ses üst üste gelmesin */
+  const var_ = k => !!(V[k] || Dokunus.M[k]), TEK = { jump: 2, takla: 2, puf: 2 }, kac = (k, b) => TEK[k] || (b === 2 ? 3 : 5), sira = []; let isle = 0;
+  function yap(k, b) { const id = k + b, l = bank[id] || (bank[id] = []); if (l.length >= kac(k, b)) return l; if (V[k]) l.push(toBuf(V[k](b), .8)); else { const c = Dokunus.uret(k, b), u = ac.createBuffer(2, c[0].length, SR); u.getChannelData(0).set(c[0]); u.getChannelData(1).set(c[1]); l.push(u); } return l; }
+  function get(k, b) { const l = bank[k + b]; if (l && l.length) return l; const y = yap(k, b); kur([[k, b]]); return y; }
+  function kur(l) { for (const [k, b] of l) for (let i = 1; i < kac(k, b); i++) sira.push([k, b]); if (!isle && sira.length) { isle = 1; setTimeout(adim, 40); } }
+  function adim() { const x = sira.shift(); if (!x) { isle = 0; return; } typeof x[1] === 'number' ? yap(...x) : notaBuf(...x[1]); setTimeout(adim, 24); }
+  const PIY = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19], KSI = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+  function notaBuf(k, i) { const id = k + '_' + i; if (!bank[id]) { const x = Dokunus.nota(k, 261.63 * Math.pow(2, (k === 'xylo' ? KSI : PIY)[i] / 12)), u = ac.createBuffer(1, x.length, SR); u.getChannelData(0).set(x); bank[id] = u; } return bank[id]; }
+  function warm(l) {
+    if (!ready) return; const q = [], az = [];
+    /* önceki bölümün artık kullanılmayan seslerini bellekten at */
+    sira.length = 0; for (const id in bank) if (!(id[0] === 't' && tone[id.slice(1)]) && !l.some(k => id === k + 0 || id === k + 1 || id === k + 2 || id.startsWith(k + '_'))) delete bank[id];
+    for (const k of l) { if (tone[k]) getTone(k); if (k === 'piano' || k === 'xylo') { for (let i = 0; i < (k === 'xylo' ? KSI : PIY).length; i++) q.push([k, [k, i]]); } else if (var_(k)) for (const b of TEK[k] ? [1] : Dokunus.KALK.has(k) ? [1, 0, 2] : [1, 0]) { if (!bank[k + b]) q.push([k, b]); for (let i = 1; i < kac(k, b); i++) az.push([k, b]); } }
+    sira.unshift(...q); sira.push(...az); if (!isle && sira.length) { isle = 1; adim(); }
+  }
   const getTone = k => bank['t' + k] || (bank['t' + k] = toBuf(toneBuf(k), .8, 1));
 
   function init() {
@@ -1342,13 +1534,16 @@ const Ses = (() => {
   }
   function setVol(m, s) { if (m !== undefined) vol.m = m; if (s !== undefined) vol.s = s; if (!ac) return; const t = ac.currentTime; mus.gain.setTargetAtTime(vol.m * vol.m * .95, t, .08); sfx.gain.setTargetAtTime(vol.s * vol.s * 1.25, t, .05); if (revG) revG.gain.setTargetAtTime(.5, t, .1); }
   function shot(b, v, rate, pan, out, wet, t = 0) { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = v; s.connect(g); let o = g; if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); o = p; } o.connect(out); if (wet) { const w = ac.createGain(); w.gain.value = wet; o.connect(w); w.connect(rev); } s.start(t || 0); return s; }
-  const last = {};
+  const last = {}, son = {};
   /* oyundan çağrılan: malzeme, büyük mü, şiddet */
   function play(k, big, v = 1, o = {}) {
     if (!ready || vol.s <= 0 || ac.state !== 'running') return; const now = ac.currentTime; if (now - (last[k] || 0) < (o.gap ?? .028)) return; last[k] = now;
-    if (o.note !== undefined) { const c = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], maj = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19], st = (k === 'xylo' ? c : maj)[o.note % (k === 'xylo' ? 11 : 12)] + (k === 'xylo' ? 12 : 0); shot(getTone(k), v * .62, Math.pow(2, st / 12), o.pan || 0, sfx, .26 * vol.s); if (k === 'xylo') shot(get('wood', 0)[0], v * .16, 1.6, 0, sfx, 0); return; }
-    const a = get(k, big), b = a[R() * a.length | 0]; shot(b, v * (big ? .95 : .55), (o.rate || 1) * (.92 + R() * .16), (o.pan || 0) + (R() - .5) * .3, sfx, (o.wet ?? .09) * vol.s);
+    if (o.note !== undefined) { shot(notaBuf(k, o.note % (k === 'xylo' ? KSI : PIY).length), v * .62, .998 + R() * .004, o.pan || 0, sfx, .22 * vol.s); return; }
+    if (!var_(k)) return; const b = TEK[k] ? 1 : +big || 0, a = get(k, b); let i = R() * a.length | 0; if (i === son[k] && a.length > 1) i = (i + 1) % a.length; son[k] = i;
+    shot(a[i], v * [.55, .95, .40][b], (o.rate || 1) * (.94 + R() * .12), (o.pan || 0) + (R() - .5) * .3, sfx, (o.wet ?? .09) * vol.s);
   }
+  /* yumuşak yüzeyden kalkarken yapışıp bırakma sesi */
+  const kalk = k => { if (Dokunus.KALK.has(k)) play(k, 2, 1, { gap: 0 }); };
   function chime(k) { if (!ready || ac.state !== 'running') return; const s = { nokta: [0, 4, 7, 12], bitis: [0, 4, 7, 12, 16, 19, 24], sec: [7, 12] }[k]; s.forEach((n, i) => shot(getTone('kutu'), .34 * vol.s, Math.pow(2, (n + 12 + (root % 12) - (root > 6 ? 12 : 0)) / 12), (i / s.length - .4) * .6, sfx, .4 * vol.s, ac.currentTime + i * (k === 'bitis' ? .12 : .085))); }
 
   /* --- müzik: 4,3 saniyede bir değişen sıcak akorlar ve seyrek ezgi --- */
@@ -1370,7 +1565,7 @@ const Ses = (() => {
     ch.slice(1, 4).forEach((n, i) => shot(getTone('piano'), .11, base / 261.63 * mt(n), (i - 1) * .25, mus, .2, t + .03 + i * .045 + R() * .02)); bar++;
   }
   function pause(p) { if (!ac) return; p ? ac.suspend() : ac.resume(); }
-  return { init, play, chime, setVol, setSong, setStyle, pause, vol, get style() { return style; }, V, warm: l => { if (ready) for (const k of l) { if (tone[k]) getTone(k); else if (V[k]) { get(k, 1); get(k, 0); } } }, get ac() { return ac; }, dbg: () => ({ ready, st: ac && ac.state, bank: Object.keys(bank), bar }), tap: () => master };
+  return { init, play, chime, setVol, setSong, setStyle, pause, vol, get style() { return style; }, V, warm, kalk, get ac() { return ac; }, dbg: () => ({ ready, st: ac && ac.state, bank: Object.keys(bank), sira: sira.length, bar }), tap: () => master };
 })();
 
 /* ===== 6. OYUN: hareket, kamera, çizim, arayüz ===== */
@@ -1392,7 +1587,7 @@ gl.bindVertexArray(pV); gl.bindBuffer(gl.ARRAY_BUFFER, pB); gl.bufferData(gl.ARR
 const rgb = h => { h = hx6(h); const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }; const RR = Math.random;
 function puff(o) { if (PA.length < PMAX) PA.push({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, l: 1, s: .1, c: [1, 1, 1], a: 1, k: 0, r: RR() * 6, w: 0, g: 0, d: 1, t: 0, ...o }); const q = PA[PA.length - 1]; if (q.k === 1) { q.r = (RR() - .5) * .9; q.w *= .25; } }
 function burst(p, X, Y, Z, n, pw = 1) {
-  const c = typeof p.crumb === 'string' ? rgb(p.crumb) : [1, 1, 1], s = p.snd, wet = ['liquid', 'juice', 'juicy', 'bubble', 'jelly', 'honey'].includes(s), hard = ['wax', 'glass', 'cookie', 'ice', 'paper', 'snow'].includes(s);
+  const c = typeof p.crumb === 'string' ? rgb(p.crumb) : [1, 1, 1], s = p.snd, wet = ['liquid', 'buzlu', 'uzum', 'juice', 'juicy', 'bubble', 'jelly', 'honey'].includes(s), hard = ['wax', 'cikolata', 'glass', 'cookie', 'ice', 'paper', 'snow'].includes(s);
   for (let i = 0; i < n; i++) {
     const a = RR() * TAU, v = (.8 + RR() * 1.9) * pw, cc = c.map(q => clamp(q + (RR() - .4) * .22, 0, 1));
     if (hard) puff({ x: X + Math.cos(a) * .4, y: Y + .05, z: Z + Math.sin(a) * .4, vx: Math.cos(a) * v, vz: Math.sin(a) * v, vy: 2.2 + RR() * 3.2 * pw, g: 13, l: .55 + RR() * .5, s: s === 'snow' ? .13 + RR() * .1 : .09 + RR() * .10, c: cc, k: s === 'snow' ? 0 : G.th.id === 'kalp' && RR() < .4 ? 1 : 6, w: (RR() - .5) * 12, a: .95 });
@@ -1420,8 +1615,8 @@ function land(p, v, lx, lz) {
   Cat.S.sv += pw * 5.6; let n = 1; if (p.sites) n = crackAt(p, lx, lz, .85 + pw * .75);
   if (p.pad) hitPad(p, pw); else burst(p, G.x, Y, G.z, 6 + pw * 9 | 0, pw);
   for (const d of [-1, 1]) puff({ x: G.x + Math.cos(G.yaw) * d * .35, y: Y + .06, z: G.z - Math.sin(G.yaw) * d * .35, vx: Math.cos(G.yaw) * d * 1.6, vz: -Math.sin(G.yaw) * d * 1.6, vy: .3, d: 4, l: .35, s: .24, c: [1, 1, 1], a: .55 });
-  if (p.press) { p.boom = .09; Ses.play('pad', 1, .30 * pw); if (!['key', 'pop', 'bubble', 'piano', 'xylo', 'wood'].includes(p.snd)) Ses.play(p.snd, 1, pw); if (p.juicy) Ses.play('juice', 1, pw * .8); }
-  else if (!p.pad) Ses.play(p.snd, 1, pw * (n ? 1 : .55)); if (['mochi', 'jelly', 'butter'].includes(p.snd) && pw > .7) Cat.S.happy = .75;
+  if (p.press) { p.boom = .09; Ses.play('pad', 1, .30 * pw); if (!['key', 'pop', 'bubble', 'uzum', 'piano', 'xylo', 'wood'].includes(p.snd)) Ses.play(p.snd, 1, pw); if (p.juicy) Ses.play('juice', 1, pw * .5); }
+  else if (!p.pad) Ses.play(p.snd, 1, pw * (n ? 1 : .55)); if (['mochi', 'jelly', 'butter', 'hamur', 'makaron'].includes(p.snd) && pw > .7) Cat.S.happy = .75;
 }
 function hitPad(p, pw) {
   Ses.play('pad', 1, pw * .8); if (p.no > G.cp || (p.no === 0 && !p.lit)) {
@@ -1449,7 +1644,7 @@ function relax(p, dt, on, lx, lz) {
 function hitKey(p, i, a, b, n) {
   const [X, Z] = glob(p, a, b), pan = clamp(a / 5, -.6, .6), v = .85 - n * .1; if (v < .3) return;
   if (p.snd === 'piano' || p.snd === 'xylo') { Ses.play(p.snd, 0, v, { note: i + (p.nk || 0), gap: .05 }); puff({ x: X + (RR() - .5) * 2, y: p.y + .5, z: Z, vy: 1.4, l: 1, s: .3, c: rgb(['#ff8fb5', '#ffd84d', '#7ad7ff', '#b79bff'][i % 4]), k: RR() < .5 ? 2 : 1, a: .9 }); }
-  else { Ses.play(p.snd, p.snd === 'pop' || p.snd === 'bubble' || p.snd === 'key' ? 1 : 0, v, { pan, rate: .9 + (i * 7 % 5) * .05 }); if (p.snd !== 'key') burst(p, X, p.y + .2, Z, 2, .6); }
+  else { Ses.play(p.snd, ['pop', 'bubble', 'uzum', 'key'].includes(p.snd) ? 1 : 0, v, { pan, rate: .9 + (i * 7 % 5) * .05 }); if (p.snd !== 'key') burst(p, X, p.y + .2, Z, 2, .6); }
 }
 
 /* ---- hareket ---- */
@@ -1463,7 +1658,7 @@ function takla() {
   const c = rgb(G.th.ne); for (let i = 0; i < 9; i++) puff({ x: G.x + (RR() - .5) * .8, y: G.y + .5 + RR() * .8, z: G.z + (RR() - .5) * .8, vx: G.vx * .35 + (RR() - .5) * 2, vz: G.vz * .35 + (RR() - .5) * 2, vy: 1 + RR() * 2.5, g: 5, l: .5 + RR() * .4, s: .12 + RR() * .12, c, k: 2, w: (RR() - .5) * 9 });
 }
 function zipla() {
-  const p = G.on || G.last; [G.vy, G.jy] = zipV(p, G.y); if (G.mode !== 'play') G.vy *= .75; if (p) { p.bobv -= .9; if (p.squash) p.sqv -= 1.2; } G.on = null; G.coy = 0; G.buf = 0; G.air = 1; G.dbl = 0; G.jt = G.t; Cat.S.sv -= 3.2; Ses.play('jump', 0, .55);
+  const p = G.on || G.last; [G.vy, G.jy] = zipV(p, G.y); if (G.mode !== 'play') G.vy *= .75; if (p) { p.bobv -= .9; if (p.squash) p.sqv -= 1.2; } G.on = null; G.coy = 0; G.buf = 0; G.air = 1; G.dbl = 0; G.jt = G.t; Cat.S.sv -= 3.2; Ses.play('jump', 0, .8); if (p) Ses.kalk(p.snd);
   for (const d of [-1, 1]) puff({ x: G.x + Math.cos(G.yaw) * d * .3, y: G.y + .05, z: G.z - Math.sin(G.yaw) * d * .3, vx: Math.cos(G.yaw) * d, vz: -Math.sin(G.yaw) * d, d: 4, l: .32, s: .22, a: .5 });
 }
 function step(dt) {
@@ -1572,7 +1767,7 @@ const yer = e => G.yan ? [e.clientY, vh - e.clientX] : [e.clientX, e.clientY];
 const kare = el => { const b = el.getBoundingClientRect(); return G.yan ? { left: b.top, right: b.bottom, top: vh - b.right, bottom: vh - b.left } : b; };
 function resize() {
   const [W, H] = ekran(), dt = telefon() && H > W; G.yan = !!(dt && G.don); [vw, vh] = G.yan ? [H, W] : [W, H]; const b = document.body.classList, st = document.documentElement.style; st.setProperty('--w', vw + 'px'); st.setProperty('--h', vh + 'px');
-  b.toggle('don', G.yan); b.toggle('dik', !G.yan && !dt && vw < vh * .9); b.toggle('alcak', vh <= 540 && vw > vh); b.toggle('dar', vh <= 540 && vw > vh && vw < 760); b.toggle('mini', vh <= 540 && vw > vh && vw < 640); b.toggle('kisa', vh <= 350 && vw > vh); const uy = dt && !G.don; $('#cevir').hidden = !uy; document.documentElement.classList.toggle('dikey', uy); $('#surum').textContent = `Sürüm 4 · ${Math.round(W)}×${Math.round(H)}${eksik() ? ' / ' + (Math.round(H) + eksik()) : ''}`; if (uy && G.mode === 'play') mode('pause');
+  b.toggle('don', G.yan); b.toggle('dik', !G.yan && !dt && vw < vh * .9); b.toggle('alcak', vh <= 540 && vw > vh); b.toggle('dar', vh <= 540 && vw > vh && vw < 760); b.toggle('mini', vh <= 540 && vw > vh && vw < 640); b.toggle('kisa', vh <= 350 && vw > vh); const uy = dt && !G.don; $('#cevir').hidden = !uy; document.documentElement.classList.toggle('dikey', uy); $('#surum').textContent = `Sürüm 5 · ${Math.round(W)}×${Math.round(H)}${eksik() ? ' / ' + (Math.round(H) + eksik()) : ''}`; if (uy && G.mode === 'play') mode('pause');
   const w = Math.round(vw * Q.dpr), h = Math.round(vh * Q.dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
 function render() {
   const c = G.cam, asp = vw / vh, por = asp < .85, k = c.k * c.k * (3 - 2 * c.k), S = Cat.S, W = G.W; S.x = G.x; S.y = G.y; S.z = G.z; S.yaw = G.yaw;
@@ -1606,7 +1801,7 @@ function mode(m) { G.mode = m; document.body.dataset.mode = m; show('#giris', m 
 function clearIn() { IN.x = IN.y = IN.n = 0; IN.j = false; IN.k = {}; joyReset(); }
 /* perde: kararırken gelen istekler kaybolmaz, sıraya girer (aynı türden yalnızca sonuncusu) */
 const sira = [], perde = (f, tur) => { if (G.busy) { const i = sira.findIndex(q => q[1] === tur); if (i >= 0) sira.splice(i, 1); sira.push([f, tur]); return; } G.busy = 1; $('#fade').classList.add('on'); setTimeout(() => { try { f(); } finally { G.busy = 0; const q = sira.shift(); if (q) perde(...q); else $('#fade').classList.remove('on'); } }, 190); };
-function start() { Ses.init(); Ses.setSong(G.th.key, T.indexOf(G.th)); const kinds = [...new Set(G.W.list.map(p => p.snd))]; kinds.push('jump', 'takla', 'puf', 'kutu', 'juice'); let i = 0; const go = () => { if (i < kinds.length) { Ses.warm([kinds[i++]]); setTimeout(go, 30); } }; setTimeout(go, 60); mode('play'); toStart(); G.cam.k = 1; hint(); document.activeElement?.blur?.(); }
+function start() { Ses.init(); Ses.setSong(G.th.key, T.indexOf(G.th)); const kinds = [...new Set(G.W.list.map(p => p.snd))]; kinds.push('jump', 'takla', 'puf', 'kutu', 'juice', 'pad'); Ses.warm(kinds); mode('play'); toStart(); G.cam.k = 1; hint(); document.activeElement?.blur?.(); }
 function ipucu(t, ms) { const h = $('#ipucu'); clearTimeout(G.ht); if (!t) { h.classList.remove('on'); return; } h.textContent = t; h.classList.add('on'); G.ht = setTimeout(() => h.classList.remove('on'), ms); }
 function hint() { ipucu(G.touch ? 'Çember: yürü  ·  Pati: zıpla  ·  İki kez hızlı bas: taklalı uzun zıplama' : 'Yön tuşları: yürü  ·  Boşluk: zıpla  ·  Boşluğa hızlı iki kez: taklalı uzun zıplama', 8000); }
 function finish() {
