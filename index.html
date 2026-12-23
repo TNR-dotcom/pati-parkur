@@ -9,11 +9,19 @@
 <title>BUBU FOOD</title>
 <meta name="apple-mobile-web-app-title" content="BUBU FOOD">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>/* iPhone'da ana ekrandaki simgeden mi açıldı */
+if(navigator.standalone===true)document.documentElement.classList.add('uyg')</script>
 <style>
 :root{--w:100vw;--h:100vh;--ink:#33233a;--soft:#6d5a72;--kagit:#fffaf3;--a:#ffd9a8;--f:ui-rounded,"SF Pro Rounded","Nunito","Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",sans-serif;--sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;width:100%;position:fixed;inset:0;overflow:hidden;background:var(--zemin,#ffe9d6);color:var(--ink);font:500 16px/1.35 var(--f);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-user-select:none;user-select:none;overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
+/* iPhone, ana ekrandan dik açılan sayfayı durum çubuğu kadar kısa başlatır ve altta düz renk şerit bırakır.
+   Sayfanın kendisi ekran boyunda olursa bir saniye içinde tam boyu verir; sabitlenmiş kök bunu tetiklemez.
+   Yalnızca ana ekrandan açılınca geçerli: tarayıcı sekmesinde 100vh görünen alandan uzundur. */
+html.uyg,html.uyg body{position:static;height:100vh}
+html.uyg2,html.uyg2 body{overflow:visible;min-height:calc(100lvh + 1px)}
+html.dikey,html.dikey body{background:#ffe9d6}
 /* sahne: telefon dik kilitliyse bütün oyun yan çevrilir */
 #olc,#sahne{position:fixed;inset:0}
 #olc{visibility:hidden;pointer-events:none;z-index:-1}
@@ -102,6 +110,7 @@ h1{font-size:32px;line-height:1;font-weight:900;letter-spacing:-.02em}
 .kutu .ana,.kutu .yan{width:100%;min-height:54px;font-size:18px}
 #bitti{place-items:center end;padding-right:max(calc(var(--w)*.05),calc(16px + var(--sr)));pointer-events:none}#bitti .kutu{pointer-events:auto}
 #ayar{z-index:6;background:rgba(51,35,58,.36)}
+#surum{float:right;font-size:12px;font-weight:600;letter-spacing:0;color:var(--soft);line-height:2}
 #ayar .kutu{width:min(440px,100%);max-height:100%;overflow:auto;text-align:left;gap:0;scrollbar-width:none;touch-action:pan-x pan-y}
 #ayar h2{font-size:26px;margin-bottom:16px}
 #ayar label{display:grid;gap:6px;font-weight:650;margin-bottom:16px}
@@ -197,7 +206,7 @@ input[type=range]{width:100%;height:34px;accent-color:var(--ink);touch-action:no
 <div id="bitti" class="orta" hidden><div class="kutu"><h2 id="bad"></h2><p id="bman"></p><button class="ana" id="sonraki"></button><button class="yan" id="izle">Manzarayı izle</button><button class="yan" id="sec2">Bölüm seç</button></div></div>
 
 <div id="ayar" class="orta" role="dialog" aria-label="Ses ayarları" hidden><div class="kutu">
-  <h2>Ses</h2>
+  <h2>Ses<small id="surum"></small></h2>
   <label>Müzik<input type="range" id="vm" min="0" max="100"></label>
   <label>Ezilme ve çıtırtı sesleri<input type="range" id="vs" min="0" max="100"></label>
   <div class="grup">Müzik türü</div>
@@ -1553,12 +1562,17 @@ function drawParts(ph) {
 /* ekran: telefon dikse 'yan çevir' uyarısı, kilitliyse bütün sahne çevrilir */
 /* ekran ölçüsü görünmez #olc kutusundan alınır: tarayıcı onu hep dört kenara yaslar, dönüş sırasında geç gelen ölçüyü de bildirir */
 const ekran = () => { const r = $('#olc').getBoundingClientRect(); return r.width > 1 && r.height > 1 ? [r.width, r.height] : [innerWidth, innerHeight]; };
+/* ana ekrandan açılınca iPhone'un vermediği yükseklik (yoksa 0) */
+const uyg = document.documentElement.classList.contains('uyg');
+const eksik = () => { if (!uyg) return 0; const [W, H] = ekran(), d = Math.round((H > W ? Math.max : Math.min)(screen.width, screen.height) - H); return d > 8 && d < 110 ? d : 0; };
+/* kısa kaldıysa sayfayı bir piksel uzatıp kaydırarak yeniden ölçtür */
+const uzat = () => { if (!eksik()) return; document.documentElement.classList.add('uyg2'); scrollTo(0, 1); requestAnimationFrame(() => scrollTo(0, 0)); };
 const telefon = () => (navigator.maxTouchPoints > 0 || touch) && Math.min(...ekran()) < 600;
 const yer = e => G.yan ? [e.clientY, vh - e.clientX] : [e.clientX, e.clientY];
 const kare = el => { const b = el.getBoundingClientRect(); return G.yan ? { left: b.top, right: b.bottom, top: vh - b.right, bottom: vh - b.left } : b; };
 function resize() {
   const [W, H] = ekran(), dt = telefon() && H > W; G.yan = !!(dt && G.don); [vw, vh] = G.yan ? [H, W] : [W, H]; const b = document.body.classList, st = document.documentElement.style; st.setProperty('--w', vw + 'px'); st.setProperty('--h', vh + 'px');
-  b.toggle('don', G.yan); b.toggle('dik', !G.yan && !dt && vw < vh * .9); b.toggle('alcak', vh <= 540 && vw > vh); b.toggle('dar', vh <= 540 && vw > vh && vw < 760); b.toggle('mini', vh <= 540 && vw > vh && vw < 640); b.toggle('kisa', vh <= 350 && vw > vh); const uy = dt && !G.don; $('#cevir').hidden = !uy; if (uy && G.mode === 'play') mode('pause');
+  b.toggle('don', G.yan); b.toggle('dik', !G.yan && !dt && vw < vh * .9); b.toggle('alcak', vh <= 540 && vw > vh); b.toggle('dar', vh <= 540 && vw > vh && vw < 760); b.toggle('mini', vh <= 540 && vw > vh && vw < 640); b.toggle('kisa', vh <= 350 && vw > vh); const uy = dt && !G.don; $('#cevir').hidden = !uy; document.documentElement.classList.toggle('dikey', uy); $('#surum').textContent = `Sürüm 4 · ${Math.round(W)}×${Math.round(H)}${eksik() ? ' / ' + (Math.round(H) + eksik()) : ''}`; if (uy && G.mode === 'play') mode('pause');
   const w = Math.round(vw * Q.dpr), h = Math.round(vh * Q.dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
 function render() {
   const c = G.cam, asp = vw / vh, por = asp < .85, k = c.k * c.k * (3 - 2 * c.k), S = Cat.S, W = G.W; S.x = G.x; S.y = G.y; S.z = G.z; S.yaw = G.yaw;
@@ -1630,7 +1644,7 @@ const up = e => { if (e.pointerId === jid) { jid = null; IN.x = IN.y = 0; joyBos
 addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('wheel', e => { if (G.mode === 'play') G.cam.dist = clamp(G.cam.dist * (1 + e.deltaY * .001), .45, 1.5); }, { passive: true });
 for (const t of ['touchmove', 'gesturestart', 'contextmenu', 'dblclick']) addEventListener(t, e => { if (G.mode === 'play' || t !== 'touchmove') e.preventDefault(); }, { passive: false }); /* ekran değişince: hemen, sonra dönüş canlandırması bitene dek birkaç kez daha ölç; kaymış sayfayı başa al */
 let sonEk = [0, 0]; const yasla = () => { if (scrollX || scrollY) scrollTo(0, 0); const k = ekran(); if (k[0] === sonEk[0] && k[1] === sonEk[1]) return; if (Math.abs(k[0] - sonEk[0]) > 2) { joyReset(); IN.x = IN.y = 0; IN.j = false; } sonEk = k; layoutAll(); if (G.mode !== 'load') render(); };
-const cevrildi = () => { yasla(); for (const ms of [80, 250, 500, 900, 1500]) setTimeout(yasla, ms); };
+const cevrildi = () => { yasla(); for (const ms of [80, 250, 500, 900, 1500]) setTimeout(yasla, ms); if (uyg) for (const ms of [1600, 3200]) setTimeout(uzat, ms); };
 for (const t of ['resize', 'orientationchange', 'pageshow']) addEventListener(t, cevrildi); visualViewport?.addEventListener('resize', cevrildi); document.addEventListener('fullscreenchange', cevrildi); if (window.ResizeObserver) new ResizeObserver(() => yasla()).observe($('#olc'));
 for (const t of ['pointerup', 'keydown', 'touchend']) addEventListener(t, () => { if (G.mode !== 'load') Ses.init(); });
 
@@ -1687,7 +1701,7 @@ let lt = 0, acc = 0, fa = [], fs = 0; function frame(t) {
 }
 async function boot() {
   const nx = () => new Promise(r => setTimeout(r, 0)); resize(); Cat.build(); await nx(); gl.enable(gl.DEPTH_TEST); gl.cullFace(gl.BACK); gl.clearColor(1, .95, .92, 1); ui();
-  setTheme(T.find(t => t.id === SAVE.son) || T[0]); mode('giris'); render(); $('#load').classList.add('git'); setTimeout(() => $('#load').remove(), 500); requestAnimationFrame(frame);
+  setTheme(T.find(t => t.id === SAVE.son) || T[0]); mode('giris'); render(); $('#load').classList.add('git'); setTimeout(() => $('#load').remove(), 500); requestAnimationFrame(frame); cevrildi();
   for (const th of T) { await nx(); while (G.mode !== 'menu' && G.mode !== 'giris') await new Promise(r => setTimeout(r, 400)); thumb(th, $('#kd-' + th.id + ' canvas')); render(); }
 }
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); location.reload(); });
