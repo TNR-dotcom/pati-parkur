@@ -1,17 +1,35 @@
 # BUBU FOOD
 
-Yumuşacık yiyeceklerin üstünde zıplayarak kulenin tepesine çıkan bir kedi oyunu. Tek başına ya da iki kişi birlikte oynanır.
+![BUBU FOOD](onizleme.jpg)
 
-**Oyna:** https://tnr-dotcom.github.io/pati-parkur/
+**Oyna / Play:** https://tnr-dotcom.github.io/pati-parkur/
 
-- **Parkur:** 12 bölüm. Her kulede yukarı çıkılır, tepede o bölümün kendi manzarası bekler. İki zorluk var: rahat **Chill** ve çapraz atlayışlı, kayan ve düşen basamaklı **Hardcore**.
-- **Snowboard:** 3 pist. Engellerden sağa sola kayarak ya da üstünden atlayarak kaç, çarparsan toparlanıp devam et.
-- **Ninja:** su üstünde 3 etaplı engel parkuru.
-- **Bubu Villa:** Kış Meydanı'ndaki iki katlı ev. TV izle, uyu, yemek yap, piyano çal, balkondan yıldızlara bak.
-- **Kış Meydanı:** dev yılbaşı ağacı, yüzme havuzu, kaplıca, sauna, buhar banyosu, kafe, buz pisti ve kamp ateşi olan küçük bir açık dünya.
-- **Birlikte oyna (bütün modlarda):** "Arkadaşınla" düğmesine bas, oda kur, bağlantıyı ya da 6 harfli kodu arkadaşına gönder. Kedilerin üstünde takma adlar görünür.
-- **Zıplama:** bir kez bas. **Taklalı uzun zıplama:** yarım saniye içinde iki kez bas.
-- **Bilgisayar:** yön tuşları yürütür, boşluk zıplatır, E etkinliği başlatır, F kartopu atar, fareyle sürükleyince kamera döner.
-- **Telefon:** yan çevrilerek oynanır. Soldaki çember yürütür, sağdaki pati düğmesi zıplatır.
+## Türkçe
 
-Tek dosyalık bir oyundur; kurulum gerekmez. İki kişilik oyun internet ister: oyuncular ücretsiz ortak aktarıcılar üzerinden, oda kodundan türetilen anahtarla şifrelenerek buluşur.
+Yumuşacık yiyeceklerin üstünde zıplayan bir kedinin oyunu. Tek başına ya da dört kişiye kadar birlikte oynanır.
+
+- **Parkur:** 16 kule. Tepede o kulenin kendi manzarası bekler. İki zorluk var: rahat **Chill** ve çapraz atlayışlı, kayan ve düşen basamaklı **Hardcore**.
+- **Snowboard:** 6 pist ve hiç bitmeyen Sonsuz Snowboard. Çığdan kaç, buz mağarasının duvarlarına tırman, neon çatılardan atla.
+- **Ninja:** su üstünde 6 etap ve Sonsuz Ninja.
+- **Kış Meydanı ve Bubu Villa:** havuz, kaplıca, kafe, buz pisti ve her odası oynanan iki katlı bir ev.
+- **Günün Görevi:** her gün herkese aynı görev.
+- **Balık Dükkânı:** oynayarak topladığın balıklarla yeni kediler, aksesuarlar, snowboard'lar ve villa eşyaları. Gerçek para ve reklam yok.
+- **Hayalet kedi:** kendi en iyi turunla yarış ya da bağlantıyla arkadaşına meydan oku.
+- **Birlikte oyna:** "Arkadaşınla" düğmesine bas, oda kur, bağlantıyı ya da 6 harfli kodu gönder. Gerçek adını yazma, takma ad kullan.
+- **Diller:** Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca.
+- **Bilgisayar:** yön tuşları yürütür, boşluk zıplatır, E etkinliği başlatır, F kartopu atar. **Telefon:** yan çevrilerek oynanır; soldaki çember yürütür, sağdaki pati zıplatır. Yarım saniye içinde iki kez basınca taklalı uzun zıplar.
+
+## English
+
+A cat hopping over squishy, crunchy food. Play solo or together, up to four players.
+
+- **Parkour:** 16 towers, relaxed **Chill** or tough **Hardcore**.
+- **Snowboard:** 6 slopes plus Endless Snowboard.
+- **Ninja:** 6 stages over water plus Endless Ninja.
+- **Winter Plaza and Bubu Villa:** pool, spa, café, ice rink and a two-storey house to live in.
+- **Daily Quest, Fish Shop, ghost races:** no real money, no ads, no account.
+- **Together:** press "With friends", create a room and send the link or the 6-letter code. Use a nickname, not your real name.
+- **Controls:** arrow keys and space on a computer; stick and paw button on a phone held sideways.
+- **Languages:** Turkish, English, Spanish, Portuguese, German, French.
+
+Tek dosyalık bir oyundur; kurulum gerekmez. Birlikte oyun internet ister: oyuncular ücretsiz ortak aktarıcılar üzerinden, oda kodundan türetilen anahtarla şifrelenerek buluşur. / A single-file game, nothing to install. Multiplayer needs internet: players meet over free public relays, encrypted with a key derived from the room code.
