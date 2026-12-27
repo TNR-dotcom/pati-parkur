@@ -2537,7 +2537,7 @@ const yerK = () => G.ev ? G.ev === 2 ? 'aqua' : 'ev' : G.mey ? 'mey' : G.mod ? G
 function resize() {
   const [W, H] = ekran(), dt = telefon() && H > W; G.yan = dt; [vw, vh] = G.yan ? [H, W] : [W, H]; const b = document.body.classList, st = document.documentElement.style; st.setProperty('--w', vw + 'px'); st.setProperty('--h', vh + 'px');
   /* arayüz ölçeği: 844×390 yatay telefon 1'dir; büyük ekranda daha yavaş büyür */ { const dk = !dt && vw < vh * .9, m = dk ? Math.min(vw / 430, vh / 800) : Math.min(vw / 844, vh / 390), o = m <= 1 ? Math.max(.62, m) : Math.min(2.2, 1 + (m - 1) * .6), y = (10 * o).toFixed(2) + 'px'; if (st.fontSize !== y) { st.fontSize = y; for (const e of ET) e.at = null; } }
-  b.toggle('don', G.yan); b.toggle('dik', !dt && vw < vh * .9); b.toggle('alcak', vh <= 540 && vw > vh); b.toggle('dar', vh <= 540 && vw > vh && vw < 760); b.toggle('mini', vh <= 540 && vw > vh && vw < 640); b.toggle('kisa', vh <= 350 && vw > vh); $('#surum').textContent = `${ç('Sürüm {0}', 14)} · ${Math.round(W)}×${Math.round(H)}${eksik() ? ' / ' + (Math.round(H) + eksik()) : ''}`;
+  b.toggle('don', G.yan); b.toggle('dik', !dt && vw < vh * .9); b.toggle('alcak', vh <= 540 && vw > vh); b.toggle('dar', vh <= 540 && vw > vh && vw < 760); b.toggle('mini', vh <= 540 && vw > vh && vw < 640); b.toggle('kisa', vh <= 350 && vw > vh); $('#surum').textContent = `${ç('Sürüm {0}', '14.1')} · ${Math.round(W)}×${Math.round(H)}${eksik() ? ' / ' + (Math.round(H) + eksik()) : ''}`;
   if (!Q.lock) Q.dpr = Math.max(Math.min(1, tavan()), tavan() * (SAVE.kal === 'pil' ? Math.min(.61, Q.ks[yerK()]) : SAVE.kal === 'yuksek' ? 1 : Q.ks[yerK()])); const w = Math.round(vw * Q.dpr), h = Math.round(vh * Q.dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
 function render() {
   if (G.mey) return G.ev ? evD().render() : mRender(); if (G.mod) return G.mod.render();
@@ -6467,12 +6467,12 @@ const DKOL = [[.50, .46], [.48, .44], [.52, .40], [.54, .50]], DSUS = [0, 1, 2, 
 }), DSAB = [0, 1, 2, 3].map(t => Y => {
   const z = [.36, .44, .56, .40][t]; Y.kur('#1a1826', 0, -.03, z, .085, { s: 14, mt: MT.gla, kr: 0 }); Y.kur('#7fe0ff', 0, -.03, z + .06, .035, { s: 10, ...ISK }); for (const s of [-1, 1]) { Y.kur('#ff5060', s * .20, -.12, -.26, .035, { s: 8, ...ISK }); Y.bor([[s * .20, -.10, .22], [s * .26, -.26, .26], [s * .26, -.26, -.26], [s * .20, -.10, -.22]], .02, KOYU, { s: 5, ...PLA }); Y.kur('#ffffff', s * .13, .06, z - .08, .052, { s: 10, ...PLA }); Y.kur('#1a1826', s * .135, .066, z - .04, .030, { s: 8, ...PLA }); } if (t === 2) for (const s of [-1, 1]) { Y.bor([[s * .06, .18, .50], [s * .14, .36, .60]], .012, KOYU, { s: 5, ...PLA }); Y.kur('#ff8fb0', s * .14, .37, .61, .035, { s: 8, ...PLA }); }
 }), PERV = Y => { for (const s of [-1, 1]) Y.kur(W_, s * .14, 0, 0, .15, { sy: .012, sz: .045, rx: s * .20, s: 12, ...PLA }); Y.kur(W_, 0, .01, 0, .045, { s: 10, ...PLA }); };
-/* aracın bütün parçaları [model, matris]. h: { dir, tek (teker açısı), perv, fren, egim } */
+/* aracın bütün parçaları [model, matris]. h: { dir (gövde açısıyla aynı işaret: artı sol, eksi sağ), tek (teker açısı), perv, fren, egim } */
 function aracParca(k, a, M, h = {}) {
   const t = ARAC[k].indexOf(a.q), r = a.r, R = [[abya((k === 'k' ? 'kg' : 'dg') + t, (k === 'k' ? KGOV : DGOV)[t], r[0]), M], [abya((k === 'k' ? 'ks' : 'ds') + t, (k === 'k' ? KSUS : DSUS)[t], r[1]), M], [mModel((k === 'k' ? 'kb' : 'db') + t, (k === 'k' ? KSAB : DSAB)[t]), M]];
   if (k === 'k') {
     const y = [0, 0, .10, -.04][t], TR = TEK_[t], x = [.66, .66, .70, .68][t]; R.push([mModel('kdir', KDIR), mul(M, mT(0, .75 + y, .43), mX(1.02), mY(-(h.dir || 0) * 1.5))]);
-    for (const s of [-1, 1]) for (const z of [.78, -.74]) { const T_ = mul(M, mT(s * x, TR, z), mY(z > 0 ? -(h.dir || 0) * .42 : 0), mX(h.tek || 0)); R.push([mModel('klas' + t, LAS(t)), T_], [abya('kjn' + t, JANT(t), r[2]), T_]); }
+    for (const s of [-1, 1]) for (const z of [.78, -.74]) { const T_ = mul(M, mT(s * x, TR, z), mY(z > 0 ? (h.dir || 0) * .42 : 0), mX(h.tek || 0)); R.push([mModel('klas' + t, LAS(t)), T_], [abya('kjn' + t, JANT(t), r[2]), T_]); }
     if (h.fren) for (const s of [-1, 1]) R.push([mModel('kfr', Y => Y.kur('#ff2038', 0, 0, 0, .075, { s: 10, sz: .04, em: 2.6, kr: 0 })), mul(M, mT(s * .36, .46 + y, [-1.07, -1.02, -1.04, -1.02][t]))]);
     if (r[3]) for (const s of [-1, 1]) R.push([ckm(r[3]), mul(M, mT(s * [.69, .66, .68, .70][t], [.40, .36, .52, .33][t], -.05), mZ(-s * Math.PI / 2), mY(s > 0 ? Math.PI / 2 : -Math.PI / 2), mS(.34, .34, .34))]);
   } else {
