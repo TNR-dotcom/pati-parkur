@@ -8,7 +8,7 @@
 
 Yumuşacık yiyeceklerin üstünde zıplayan bir kedinin oyunu. Tek başına ya da dört kişiye kadar birlikte oynanır.
 
-- **Parkur:** 16 kule. Tepede o kulenin kendi manzarası bekler. İki zorluk var: rahat **Chill** ve çapraz atlayışlı, kayan ve düşen basamaklı **Hardcore**.
+- **Parkur:** 20 kule. Tereyağından pamuk şekere, çikolatadan krem şantiye ve kolaya kadar her kulenin kendi gerçek sesi var. Tepede o kulenin kendi manzarası bekler. İki zorluk var: rahat **Chill** ve çapraz atlayışlı, kayan ve düşen basamaklı **Hardcore**.
 - **İpli:** kulelerde ve ninjada iki kişi birbirine iple bağlı oynar. Hızlı olan ötekini çeker, düşeni arkadaşı yukarı alır; parkur ancak birlikte biter.
 - **Spor:** futbol (3'e 3), basketbol (2'ye 2), tenis, masa tenisi, bowling, dart, bilardo ve masa curlingi. Üç zorluk, kupa ve lig; arkadaşlarla takım olarak ya da karşılıklı.
 - **Go-Kart:** 6 pist. Drift, turbo, rampalar ve ekstrem parkurlar; zamana, rakiplere ya da arkadaşlarına karşı.
@@ -17,7 +17,7 @@ Yumuşacık yiyeceklerin üstünde zıplayan bir kedinin oyunu. Tek başına ya 
 - **Snowboard:** 6 pist ve hiç bitmeyen Sonsuz Snowboard. Çığdan kaç, buz mağarasının duvarlarına tırman, neon çatılardan atla.
 - **Ninja:** su üstünde 6 etap ve Sonsuz Ninja.
 - **Kış Meydanı ve Bubu Villa:** 25 ve 50 m yüzme yarışı, kaplıca, kafe, patenlerin kendiliğinden giyildiği buz pisti ve her odası oynanan iki katlı bir ev.
-- **Bubu Aqua:** villanın yanında cam kubbeli su parkı. Uzun spiral kaydırak, ikili yarış kaydırağı, dev huni, simitle gezilen nehir ve dalgalı koy.
+- **Bubu Aqua:** villanın yanında cam kubbeli su parkı. Uzun spiral kaydırak, ikili yarış kaydırağı, dev huni, simitle gezilen nehir, dalgalı koy ve meyve suyu barı.
 - **Günün Görevi:** her gün herkese aynı görev.
 - **Balık Dükkânı:** oynayarak topladığın balıklarla yeni kediler, aksesuarlar, snowboard'lar ve villa eşyaları. Gerçek para ve reklam yok.
 - **Hayalet kedi:** kendi en iyi turunla yarış ya da bağlantıyla arkadaşına meydan oku.
@@ -30,14 +30,14 @@ Yumuşacık yiyeceklerin üstünde zıplayan bir kedinin oyunu. Tek başına ya 
 
 A cat hopping over squishy, crunchy food. Play solo or together, up to four players.
 
-- **Parkour:** 16 towers, relaxed **Chill** or tough **Hardcore**.
+- **Parkour:** 20 towers with real ASMR sounds, from butter to cotton candy, chocolate, whipped cream and cola. Relaxed **Chill** or tough **Hardcore**.
 - **Roped:** two cats tied together on towers and ninja stages. The faster one pulls the other, and you can only finish as a team.
 - **Sports:** 3v3 football, 2v2 basketball, tennis, table tennis, bowling, darts, 8-ball pool and table curling, with three difficulty levels, trophies and leagues.
 - **Go-Kart:** 6 tracks with drifting, turbo and jumps. **Drone:** 6 aerial courses. Race the clock, bots or friends, then spend the Gold you win on new vehicles and colours in the garage.
 - **Snowboard:** 6 slopes plus Endless Snowboard.
 - **Ninja:** 6 stages over water plus Endless Ninja.
 - **Winter Plaza and Bubu Villa:** pool, spa, café, ice rink and a two-storey house to live in.
-- **Bubu Aqua:** a glass-domed water park next to the villa with slides, a lazy river and a wave bay.
+- **Bubu Aqua:** a glass-domed water park next to the villa with slides, a lazy river, a wave bay and a juice bar.
 - **Daily Quest, Fish Shop, ghost races:** no real money, no ads, no account.
 - **Together:** press "With friends", create a room and send the link or the 6-letter code. The room's creator picks the game and everyone goes together. Use a nickname, not your real name.
 - **Controls:** arrow keys and space on a computer; stick plus buttons that change with each game on a phone.
