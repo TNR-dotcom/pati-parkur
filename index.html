@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="surum" content="19.1">
+<meta name="surum" content="19.2">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -640,12 +640,15 @@ uniform float uKr;
 float kos(vec2 p,float t){ float c=1.; vec2 i=p; for(int n=1;n<4;n++){ float q=t*(1.-3.5/float(n+1)); i=p+vec2(cos(q-i.x)+sin(q+i.y),sin(q-i.y)+cos(q+i.x)); c+=1./length(vec2(p.x/(sin(i.x+q)/.012),p.y/(cos(i.y+q)/.012))); } c/=3.; return pow(abs(1.17-pow(c,1.4)),8.); }
 #endif
 #ifdef UZAK
-uniform vec4 uKut; uniform float uYs;
+uniform vec4 uKut,uKe,uHt; uniform float uYs,uKw;
 #endif
 void main(){
 #ifdef UZAK /* tepedeki manzara kulenin içine hiç girmez */
   if(vW.x>uKut.x&&vW.x<uKut.y&&vW.z>uKut.z&&vW.z<uKut.w) discard;
-  /* kediyle kamera arasına giren basamak noktalı saydamlaşır */ if(uYs>.01&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<uYs) discard;
+  float yg=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  /* kamera duvarın dışındayken manzara kamerayla duvarın arasına da girmez */ if(uKw>yg&&vW.x>uKe.x&&vW.x<uKe.y&&vW.z>uKe.z&&vW.z<uKe.w) discard;
+  /* pervazın yalnız kediyle kamera arasına giren parçası saydamlaşır */ if(uHt.w>0.){ vec3 ab=(uHt.xyz-uCam)*.84,ap=vW-uCam; if(length(ap-ab*clamp(dot(ap,ab)/dot(ab,ab),0.,1.))<uHt.w*mix(.55,1.,yg)) discard; }
+  /* kediyle kamera arasına giren basamak noktalı saydamlaşır */ if(uYs>.01&&yg<uYs) discard;
 #endif
 #ifdef KES
   if(uYit>.001&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))<uYit) discard;
@@ -809,14 +812,20 @@ void main(){ vec3 N=normalize(vN),V=normalize(uCam-vW),dx=dFdx(vW),dy=dFdy(vW); 
 /* kule duvarları: büyük kareli, içi ince çizgili; kuşak sınırlarında ışıklı şerit */
 const WALL_VS = `layout(location=0) in vec3 aPos; uniform mat4 uVP,uM; out vec3 vW; void main(){ vec4 w=uM*vec4(aPos,1.); vW=w.xyz; gl_Position=uVP*w; }`;
 const WALL_FS = LIGHT + TILE + `
-in vec3 vW; out vec4 o; uniform vec3 uW[4],uNe,uNr; uniform vec4 uBd; uniform int uAx; uniform float uKo,uSh2;
-void main(){ vec2 q=uAx==0?vW.zy:uAx==1?vW.xy:vW.xz; float al=q.x; q.x+=14.625; if(uAx==2) q.y+=14.625;
+in vec3 vW; out vec4 o; uniform vec3 uW[4],uNe,uNr; uniform vec4 uBd,uDz; uniform int uAx; uniform float uKo,uSh2;
+/* uDz: x kameranın bu duvara yakınlığı, y yalnız düz renk, w görünürlük. Kamera duvarın hizasından geçerken duvarın dibimizdeki parçası kameranın yüksekliğindeki düz duvar rengine döner;
+   duvarın dışında da aynı renk vardır: geçiş hiç görünmez, duvar ne oynar ne birden silinir */
+vec3 duz(){ float f=(uCam.y-uBd.x)/uBd.y,n=floor(f+.5),k=smoothstep(-.2,.2,f-n); vec3 a=mix(uW[int(mod(max(n,0.)+uBd.z,4.))],uW[int(mod(max(n+1.,0.)+uBd.z,4.))],k);
+  return a*mix(.94,1.05,smoothstep(0.,uBd.w,uCam.y))*(1.-uKo*.5)*.95*(1.+.12*normalize(vW-uCam).y); }
+void main(){ if(uDz.w<.999&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>=uDz.w) discard; if(uDz.y>.5){ o=vec4(duz(),1.); return; } vec2 q=uAx==0?vW.zy:uAx==1?vW.xy:vW.xz; float al=q.x; q.x+=14.625; if(uAx==2) q.y+=14.625;
   float k=uAx==2?2.:max(floor((vW.y-uBd.x)/uBd.y)+1.,0.); vec3 a=uW[int(mod(k+uBd.z,4.))];
   a=tile(a,q,3.25,uKo); a*=uSh2; float e=14.625-abs(al); if(uAx==2) e=min(e,14.625-abs(vW.z)); else a*=mix(.94,1.05,smoothstep(0.,uBd.w,vW.y));
   a*=mix(.80,1.,smoothstep(0.,3.4,e)); if(uAx!=2) a*=mix(.82,1.,smoothstep(0.,2.6,vW.y));
   if(dot(uNr,uSun)>0.) a*=mix(.80,1.,shadow(vW,uNr));
   if(uAx!=2&&vW.y>uBd.x-uBd.y*.5){ float d=abs(mod(vW.y-uBd.x+uBd.y*.5,uBd.y)-uBd.y*.5),w=fwidth(vW.y); a+=uNe*(.34*exp(-d*1.25)+.20*exp(-d*.45)); a=mix(a,mix(uNe,vec3(1.),.62),1.-smoothstep(.19-w*.5,.19+w,d)); }
-  float f=length(vW-uCam)*uFogD; vec3 fg=pow(1.-exp(-uFog*1.5),vec3(.4545)); a=mix(fg,a,exp(-f*f)); o=vec4(a+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,1.); }`;
+  float f=length(vW-uCam)*uFogD; vec3 fg=pow(1.-exp(-uFog*1.5),vec3(.4545)); a=mix(fg,a,exp(-f*f));
+  float dp=max(uDz.x*(1.-smoothstep(1.,4.,length(vW-uCam))),smoothstep(0.,2.4,(uAx==2?max(abs(vW.x),abs(vW.z)):abs(al))-14.625)); if(dp>0.) a=mix(a,duz(),dp);
+  o=vec4(a+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,1.); }`;
 
 const SKY_VS = `out vec2 vX; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); vX=p; gl_Position=vec4(p,.99999,1.); }`;
 const SKY_FS = `in vec2 vX; out vec4 o; uniform vec3 uX,uY,uZ,uA,uBc,uCc,uCl,uSc; uniform vec4 uQ,uSn; uniform vec2 uEx; uniform float uT; uniform vec2 uOf;
@@ -2889,17 +2898,23 @@ function drawSet(list, clear, view, w, h, opt = {}) {
   const gok = () => { gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.useProgram(pSky.p); { const u = pSky.u, sn = norm(mz.sn); gl.uniform3fv(u.uX, view.ax); gl.uniform3fv(u.uY, view.ay); gl.uniform3fv(u.uZ, view.az); gl.uniform3fv(u.uA, L.sky[0]); gl.uniform3fv(u.uBc, L.sky[1]); gl.uniform3fv(u.uCc, L.sky[2]); gl.uniform3fv(u.uCl, L.sky[3]); gl.uniform3fv(u.uSc, mz.sc); gl.uniform4f(u.uSn, sn[0], sn[1], sn[2], opt.walls ? mz.sn[3] : 0); gl.uniform2f(u.uEx, ...(opt.walls && mz.ex || [0, 0])); gl.uniform4f(u.uQ, opt.tx, opt.ty, th.cl, th.st); gl.uniform2f(u.uOf, -opt.ox, -opt.oy); gl.uniform1f(u.uT, G.t); gl.bindVertexArray(emptyV); gl.drawArrays(gl.TRIANGLES, 0, 3); } gl.depthMask(true); gl.enable(gl.CULL_FACE); };
   const u = pPlat.u, pre = () => { gl.useProgram(pPlat.p); common(u); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uGly, 1); if (u.uT) gl.uniform1f(u.uT, G.t); };
   /* tepedeki dünya: duvarların üstünden görünür; camları gökten sonra çizilir. Kulenin kutusunun içinde kalan yeri hiç çizilmez */ CAMU.length = 0;
-  const uz = () => { const u = pUzak.u; gl.useProgram(pUzak.p); common(u); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uGly, 1); if (u.uT) gl.uniform1f(u.uT, G.t); gl.uniform1f(u.uYs, 0); gl.uniform4f(u.uKut, -KR, KR, -KR, KR); gl.uniform3fv(u.uFog, L.fogF); gl.uniform1f(u.uFogD, G.th.fd || .0042); return u; };
+  const uz = () => { const u = pUzak.u; gl.useProgram(pUzak.p); common(u); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uGly, 1); if (u.uT) gl.uniform1f(u.uT, G.t); gl.uniform1f(u.uYs, 0); gl.uniform4f(u.uKut, -KR, KR, -KR, KR); gl.uniform4f(u.uKe, -KR - dvE[0], KR + dvE[2], -KR - dvE[1], KR + dvE[3]); gl.uniform1f(u.uKw, Math.max(...dvW)); gl.uniform4f(u.uHt, 0, 0, 0, 0); gl.uniform3fv(u.uFog, L.fogF); gl.uniform1f(u.uFogD, G.th.fd || .0042); return u; };
   if (opt.walls && EYE[1] > Math.min(...W.top) - 24) { gl.enable(gl.CULL_FACE); const u = uz(); for (const p of W.far) if (!p.gen || opt.see(p.x, p.y, p.z, p.gr)) { const M = platM(p); p.mF = M; let cam = 0; for (const q of p.parts) if (q.al < 1) cam = 1; else drawPart(u, p, q, M, 0); if (cam) CAMU.push(p); } gl.disable(gl.CULL_FACE); }
   gl.disable(gl.CULL_FACE); if (opt.walls) {
     gl.useProgram(pWall.p); const u = pWall.u; common(u); gl.uniform3fv(u.uW, th.w.map(rgb).flat()); gl.uniform3fv(u.uNe, rgb(th.ne)); gl.uniform1f(u.uKo, th.ko || .15); gl.uniform4f(u.uBd, 9, 8.5, 1, W.y1); gl.bindVertexArray(wallM.vao);
-    const R2 = KR * 2, wl = (M, ax, n, sh) => { gl.uniformMatrix4fv(u.uM, false, M); gl.uniform1i(u.uAx, ax); gl.uniform3fv(u.uNr, n); gl.uniform1f(u.uSh2, sh); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0); };
-    /* duvarlar hiç oynamaz ve hiç silinmez: kamera kulenin içinden çıkmaz (kamKutu) */ for (let k = 0; k < 4; k++) { const [x, z] = kpos(k, 0, 0), [a, b] = kin(k); wl(mul(mT(x, 0, z), mY(kyaw(k) + Math.PI / 2), mS(R2, W.top[k], 1)), k & 1, [a, 0, b], [.95, 1, 1.03, .98][k]); }
-    if (EYE[1] < 60) wl(new Float32Array([R2, 0, 0, 0, 0, 0, -R2, 0, 0, 1, 0, 0, -KR, 0, KR, 1]), 2, [0, 1, 0], 1);
+    const R2 = KR * 2, wl = (M, ax, n, sh, y = 0, d = 0, w = 1) => { gl.uniformMatrix4fv(u.uM, false, M); gl.uniform1i(u.uAx, ax); gl.uniform3fv(u.uNr, n); gl.uniform1f(u.uSh2, sh); gl.uniform4f(u.uDz, y, d, 0, w); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0); };
+    /* duvarlar ve zemin hiç oynamaz. Kamera duvarın dışına çıkınca o duvar yalnız arkadan bakıldığı için çizilmez (içeriyi kapatmasın); dışarıda kalan yön düz duvar rengiyle dolar */
+    const N = k => { const [a, b] = kin(k); return [a, 0, b]; }, SH = [.95, 1, 1.03, .98], ka = ([x, z], [x1, z1], h) => new Float32Array([x1 - x, 0, z1 - z, 0, 0, h, 0, 0, 0, 0, 1, 0, x, 0, z, 1]), zem = EYE[1] < 60;
+    for (let k = 0; k < 4; k++) if (dvK[k] > 0) wl(ka(kpos(k, 0, 0), kpos(k, R2, 0), W.top[k]), k & 1, N(k), SH[k], 1 - smooth(.5, 1.8, dvK[k]));
+    if (zem) wl(new Float32Array([R2, 0, 0, 0, 0, 0, -R2, 0, 0, 1, 0, 0, -KR, 0, KR, 1]), 2, [0, 1, 0], 1);
+    for (let k = 0; k < 4; k++) { const e = dvE[k], w = dvW[k]; if (!e || w < .004) continue; const l = (k + 3) & 3, r = (k + 1) & 3, eL = dvE[l], eR = dvE[r];
+      if (dvK[r] > 0) wl(ka(kpos(r, -e, 0), kpos(r, 0, 0), W.top[r]), r & 1, N(r), SH[r], 0, 0, w); if (dvK[l] > 0) wl(ka(kpos(l, R2, 0), kpos(l, R2 + e, 0), W.top[l]), l & 1, N(l), SH[l], 0, 0, w);
+      const A = kpos(k, -eL, 0), B = kpos(k, R2 + eR, 0), [m, n] = kin(k); if (zem) wl(new Float32Array([B[0] - A[0], 0, B[1] - A[1], 0, -m * e, 0, -n * e, 0, 0, 1, 0, 0, A[0], 0, A[1], 1]), 2, [0, 1, 0], 1, 0, 0, w);
+      wl(ka(kpos(k, -eL, -e), kpos(k, R2 + eR, -e), W.top[k]), k & 1, N(k), 1, 0, 1, w); }
   }
-  gl.enable(gl.CULL_FACE); pre(); if (opt.walls) for (const q of W.rim.parts) drawPart(u, W.rim, q, I0, 0);
+  gl.enable(gl.CULL_FACE); if (opt.walls) { const yk = Math.min(...dvK) < 1.6, r = yk ? uz() : (pre(), u); if (yk) { common(r); gl.uniform4f(r.uKut, 1, -1, 1, -1); gl.uniform1f(r.uKw, 0); gl.uniform4f(r.uHt, G.x, G.y + .8, G.z, 1.15); } for (const q of W.rim.parts) drawPart(r, W.rim, q, I0, 0); } pre();
   for (const p of list) if (!(p.yit > .02)) for (const q of p.parts) if (!(q.al < 1)) drawPart(u, p, q, p.mF, 0);
-  if (opt.walls && list.some(p => p.yit > .02)) { const u = pUzak.u; gl.useProgram(pUzak.p); common(u); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uGly, 1); if (u.uT) gl.uniform1f(u.uT, G.t); gl.uniform4f(u.uKut, 1, -1, 1, -1); for (const p of list) if (p.yit > .02) { gl.uniform1f(u.uYs, p.yit); for (const q of p.parts) drawPart(u, p, q, p.mF, 0); } pre(); }
+  if (opt.walls && list.some(p => p.yit > .02)) { const u = pUzak.u; gl.useProgram(pUzak.p); common(u); gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uGly, 1); if (u.uT) gl.uniform1f(u.uT, G.t); gl.uniform4f(u.uKut, 1, -1, 1, -1); gl.uniform1f(u.uKw, 0); gl.uniform4f(u.uHt, 0, 0, 0, 0); for (const p of list) if (p.yit > .02) { gl.uniform1f(u.uYs, p.yit); for (const q of p.parts) drawPart(u, p, q, p.mF, 0); } pre(); }
   if (G.garO) garSahne(u, 0); else if (!G.noCat) { Cat.draw(u, common); cizF(dost, opt.see); if (opt.walls) { ipCiz(); } }
   if (opt.ark) arkaCiz(view, opt); else gok(); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(pPlat.p); if (CAMU.length) { const u = uz(), d = p => (p.x - EYE[0]) ** 2 + (p.z - EYE[2]) ** 2; CAMU.sort((a, b) => d(b) - d(a)); for (const p of CAMU) for (const q of p.parts) if (q.al < 1) drawPart(u, p, q, p.mF, 0); gl.useProgram(pPlat.p); common(pPlat.u); } SAY.length = 0; for (const p of list) { if (p.sf === undefined) p.sf = p.parts.some(q => q.al < 1); if (p.sf) { p.uz2 = (p.x - EYE[0]) ** 2 + (p.y - EYE[1]) ** 2 + (p.z - EYE[2]) ** 2; SAY.push(p); } } SAY.sort((a, b) => b.uz2 - a.uz2); if (opt.walls) { hayCiz(opt.see); gl.useProgram(pPlat.p); } for (const p of SAY) if (!(p.yit > .02)) for (const q of p.parts) if (q.al < 1) drawPart(u, p, q, p.mF, 0);
 }
@@ -2913,15 +2928,10 @@ function ortBak(dt) {
     if (h || p.yit) { p.yit = damp(p.yit || 0, h ? .8 : 0, 11, dt); if (!h && p.yit < .02) p.yit = 0; }
   }
 }
-/* oyun kamerası kulenin içinde kalır; duvarlar hiç oynamaz, hiç silinmez. Bakış yönü hep parmağın çevirdiği kadar döner: duvar yakınsa kamera kedinin çevresinde daire yerine duvara sığan bir elips çizer
-   ve daraldıkça biraz yükselir. Köşede takılmaz, gidip gelmez, görüş açısı değişmez (eskiden her eksen ayrı kırpılıyordu: köşede bakış 40 derece boyunca takılıyor, sonra birden dönüyordu).
-   Kedi duvara yapışıkken elipsin merkezi duvardan ayrılır; bunun bakışa dik parçası baktığı noktaya da eklenir ki yön bozulmasın; son sayı bakışı aşağı indirir, kedi ekranın altında kalmaz.
-   Duvarın tepesini aşan kamera, kediyi pervazın üstünden görebildiği kadar dışarı çıkabilir. Hepsi konuma bağlı ve sürekli: görüntü sıçramaz */
-function kamKutu(E, c) {
-  const kd = [KR + c.tx, KR + c.tz, KR - c.tx, KR - c.tz], EN = 1.7, L = G.W.top.map((y, i) => { const h = E[1] - y, a = c.ty + .3 - y; return Math.max(.1, kd[i] - .4 + Math.min(9 * smooth(1.2, 2.6, h), Math.max(0, kd[i] * (h - .95) / Math.max(.04, .95 - a)))); }), dx = E[0] - c.tx, dz = E[2] - c.tz, r0 = Math.hypot(dx, dz) || 1, ux = dx / r0, uz = dz / r0;
-  const it = L.map(l => Math.max(0, EN - l)), sx = it[0] - it[2], sz = it[1] - it[3], e0 = r0 ** -2; let s = e0; for (const [u, l] of [[-ux, L[0] + it[0]], [-uz, L[1] + it[1]], [ux, L[2] + it[2]], [uz, L[3] + it[3]]]) if (u > 0) s += u * u * Math.max(0, l ** -2 - e0);
-  const r = s ** -.5, b = sx * ux + sz * uz, d = r0 - r - b; return [c.tx + sx + ux * r, E[1] + .25 * d, c.tz + sz + uz * r, sx - b * ux, sz - b * uz, .13 * Math.max(0, d)];
-}
+/* oyun kamerası kediden hep aynı uzaklıktadır: kendiliğinden ne yaklaşır ne uzaklaşır (kullanıcı kararı, 31/12/2026); gerekirse duvarın hizasından dışarı geçer. Duvarlar hiç oynamaz.
+   dvK: kameranın dört duvara uzaklığı (içeride artı) · dvE: dışarıdaki düz rengin başladığı pay · dvW: o rengin görünürlüğü (duvarın tepesi aşılınca yerini manzaraya bırakır) */
+let dvK = [9, 9, 9, 9], dvE = [0, 0, 0, 0], dvW = [0, 0, 0, 0];
+function duvarYer(ty, ek) { const T = G.W.top; dvK = [EYE[0] + KR, EYE[2] + KR, KR - EYE[0], KR - EYE[2]]; dvE = dvK.map(d => d < 1.3 ? Math.max(0, -d) + .45 : 0); dvW = dvE.map((e, i) => e ? (1 - smooth(.6, 1.7, Math.min(ty, EYE[1] - 1.2) - T[i])) * (1 - ek) * (1 - smooth(.5, 1.3, dvK[i])) : 0); }
 function drawParts(ph) {
   let n = 0; const put = (x, y, z, s, c, a, k, r) => { if (n >= PMAX) return; pBuf.set([x, y, z, s, c[0], c[1], c[2], a, k, r], n * 10); n++; };
   for (const p of PA) { const u = p.t / p.l, a = p.a * (p.tw ? Math.sin(u * Math.PI) : u < .1 ? 1 : 1 - (u - .1) / .9); put(p.x, p.y, p.z, p.s * 2 * (p.tw ? 1 : p.k === 0 ? 1 + u : 1), p.c, a, p.k, p.r); }
@@ -2951,8 +2961,8 @@ function render() {
   const c = G.cam, asp = vw / vh, por = asp < .85, k = c.k * c.k * (3 - 2 * c.k), S = Cat.S, W = G.W; S.x = G.x; S.y = G.y; S.z = G.z; S.yaw = G.yaw;
   /* giriş kamerası: kedinin yüzü, arkada yükselen kule; oyun kamerası: arkadan, köşede duvarın içinden bakar */
   const pr = G.panel || { ox: 0, oy: 0 }, md = pr.d || 5.4, dist = (por ? 6.9 : 6.3) * c.dist, cy = c.yaw + c.off, ek = G.ek = damp(G.ek || 0, G.mode === 'end' ? 1 : 0, 2, G.fd || 0), a = c.pit, bob = Math.sin(G.t * .5) * .06;
-  const yk = Math.max(0, G.y) * .5, mE = [G.x + Math.sin(G.t * .23) * .35 + .3, .62 + bob + yk, Math.min(KR - 1, G.z + md)], mT2 = [G.x, 1.42 + yk, G.z], f = [Math.sin(cy), Math.cos(cy)], gT = [c.tx + f[0] * 1.3, c.ty + 1.55 + ek * 1.1, c.tz + f[1] * 1.3], gE = kamKutu([c.tx - f[0] * dist * Math.cos(a), c.ty + 1.30 + dist * Math.sin(a), c.tz - f[1] * dist * Math.cos(a)], c);
-  EYE = mE.map((v, i) => lerp(v, gE[i], k)); gT[0] += gE[3]; gT[1] -= gE[5]; gT[2] += gE[4]; const tg = mT2.map((v, i) => lerp(v, gT[i], k)); Cat.near = k < .5 || G.mode === 'end'; const fov = lerp(.86, por ? 1.18 : 1.05, k), ox = pr.ox * (1 - k) - (por ? 0 : .26 * ek), oy = pr.oy * (1 - k) + (por ? .44 * ek : 0), V = look(EYE, tg), P = persp(fov, asp, .15, 330, ox, oy); VP = mul2(P, V);
+  const yk = Math.max(0, G.y) * .5, mE = [G.x + Math.sin(G.t * .23) * .35 + .3, .62 + bob + yk, Math.min(KR - 1, G.z + md)], mT2 = [G.x, 1.42 + yk, G.z], f = [Math.sin(cy), Math.cos(cy)], gT = [c.tx + f[0] * 1.3, c.ty + 1.55 + ek * 1.1, c.tz + f[1] * 1.3], gE = [c.tx - f[0] * dist * Math.cos(a), c.ty + 1.30 + dist * Math.sin(a), c.tz - f[1] * dist * Math.cos(a)];
+  EYE = mE.map((v, i) => lerp(v, gE[i], k)); duvarYer(c.ty, ek); const tg = mT2.map((v, i) => lerp(v, gT[i], k)); Cat.near = k < .5 || G.mode === 'end'; const fov = lerp(.86, por ? 1.18 : 1.05, k), ox = pr.ox * (1 - k) - (por ? 0 : .26 * ek), oy = pr.oy * (1 - k) + (por ? .44 * ek : 0), V = look(EYE, tg), P = persp(fov, asp, .15, 330, ox, oy); VP = mul2(P, V);
   const t = Math.tan(fov / 2), see = G.isin ? () => true : koni(V, t * asp * (1 + Math.abs(ox)), t * (1 + Math.abs(oy))); G.vis.length = 0; for (const L_ of [W.list, W.deco]) for (const p of L_) if (see(p.x, p.y - p.h / 2, p.z, p.gr) && (p.x - EYE[0]) ** 2 + (p.y - EYE[1]) ** 2 + (p.z - EYE[2]) ** 2 < 3600) G.vis.push(p); ortBak(G.fd || 0); Cat.pose(); const ark = k < .5 && menude() ? arkaAl() : null; if (ark) G.vis.length = 0;
   drawSet(G.vis, 1, V, cv.width, cv.height, { walls: ark ? 0 : 1, ark, see, tx: t * asp, ty: t, ox, oy }); drawParts(cv.height / 2 / t); gl.disable(gl.BLEND); gl.bindVertexArray(null); etiketler();
 }
@@ -8809,7 +8819,7 @@ function uiEkran() {
 /* ===== 11b. YENİ SÜRÜM HABERİ VE İNTERNETSİZ AÇILIŞ =====
    Sayfa kendi adresine arada bir bakar: değişmediyse tarayıcı tek satırlık bir yanıtla yetinir, değiştiyse yalnızca ilk parça okunup indirme kesilir.
    Yeni sürüm varsa menüde "Güncelle" çıkar; oyunun ortasında hiçbir şey sorulmaz. sw.js oyunu telefonda saklar: internet yokken de açılır, varken her zaman en yenisi gelir */
-const SURUM = '19.1', suSay = s => String(s).split('.').map(Number), suYeni = (a, b) => { const x = suSay(a), y = suSay(b); for (let i = 0; i < 3; i++) if ((x[i] | 0) !== (y[i] | 0)) return (x[i] | 0) > (y[i] | 0); return false; };
+const SURUM = '19.2', suSay = s => String(s).split('.').map(Number), suYeni = (a, b) => { const x = suSay(a), y = suSay(b); for (let i = 0; i < 3; i++) if ((x[i] | 0) !== (y[i] | 0)) return (x[i] | 0) > (y[i] | 0); return false; };
 let suT = -9e9, suV = '', suMs = 0;
 async function suBak(zor) {
   if (suV || suMs || !location.protocol.startsWith('http') || navigator.onLine === false || document.hidden || performance.now() - suT < (zor ? 2e4 : 6e5)) return; suT = performance.now(); suMs = 1; const c = new AbortController(), sn = setTimeout(() => c.abort(), 15000);
