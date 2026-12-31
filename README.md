@@ -10,7 +10,9 @@ Yumuşacık yiyeceklerin üstünde zıplayan bir kedinin oyunu. Tek başına ya 
 
 - **Parkur:** 20 kule. Tereyağından pamuk şekere, çikolatadan krem şantiye ve kolaya kadar her kulenin kendi gerçek sesi var. Tepede o kulenin kendi manzarası bekler. İki zorluk var: rahat **Chill** ve çapraz atlayışlı, kayan ve düşen basamaklı **Hardcore**.
 - **İpli:** kulelerde ve ninjada iki kişi birbirine iple bağlı oynar. Hızlı olan ötekini çeker, düşeni arkadaşı yukarı alır; parkur ancak birlikte biter.
-- **Spor:** futbol (3'e 3), basketbol (2'ye 2), tenis, masa tenisi, bowling, dart, bilardo ve masa curlingi. Üç zorluk, kupa ve lig; arkadaşlarla takım olarak ya da karşılıklı.
+- **Spor:** futbol (3'e 3), basketbol (2'ye 2), tenis, masa tenisi, bowling, dart, bilardo, masa curlingi ve mini golf. Üç zorluk, kupa ve lig; arkadaşlarla takım olarak ya da karşılıklı.
+- **Pati Mini Golf:** üç temada dokuz delik. Herkes aynı anda oynar, sıra beklenmez; topa dokun, geri çek, bırak. En az vuruş kazanır.
+- **Baloncuk Avı:** oyuncak odasında saklananlar eşyaya dönüşür, ebe baloncuk tabancasıyla arar. Herkesin üç canı var, her tur ebe değişir. En az iki kişi.
 - **Go-Kart:** 6 pist. Drift, turbo, rampalar ve ekstrem parkurlar; zamana, rakiplere ya da arkadaşlarına karşı.
 - **Drone:** 6 hava rotası. Kapılardan geç, dal, yüksel.
 - **Garaj:** yarışlarda kazandığın Altın ile yeni araçlar al, renklerini değiştir. Gerçek para yok.
@@ -37,7 +39,8 @@ A cat hopping over squishy, crunchy food. Play solo or together, up to four play
 
 - **Parkour:** 20 towers with real ASMR sounds, from butter to cotton candy, chocolate, whipped cream and cola. Relaxed **Chill** or tough **Hardcore**.
 - **Roped:** two cats tied together on towers and ninja stages. The faster one pulls the other, and you can only finish as a team.
-- **Sports:** 3v3 football, 2v2 basketball, tennis, table tennis, bowling, darts, 8-ball pool and table curling, with three difficulty levels, trophies and leagues.
+- **Sports:** 3v3 football, 2v2 basketball, tennis, table tennis, bowling, darts, 8-ball pool, table curling and mini golf, with three difficulty levels, trophies and leagues.
+- **Paw Mini Golf:** nine holes in three themes, everyone plays at the same time. **Bubble Hunt:** hiders turn into toys and the seeker looks for them with a bubble blaster; three lives each, two or more players.
 - **Go-Kart:** 6 tracks with drifting, turbo and jumps. **Drone:** 6 aerial courses. Race the clock, bots or friends, then spend the Gold you win on new vehicles and colours in the garage.
 - **Snowboard:** 6 slopes plus Endless Snowboard.
 - **Ninja:** 6 stages over water plus Endless Ninja.
