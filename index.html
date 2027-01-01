@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="surum" content="21.2">
+<meta name="surum" content="21.2.1">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -8045,7 +8045,7 @@ DAL.futbol = (() => {
     vurKur(o, p.t, () => { o.hm = null; o.dn = undefined; if (!voleDeg(o, p.kafa)) return; sutCik(o, g, hz, p.kafa); if (o.ben) puanYaz(p.kafa ? ç('Kafa!') : ç('Vole!'), '', '#ffd23f', 700); }); return 1;
   }
   function tusKare() {
-    const o = SP.ben; if (!o || !K) return; const B = K.B, var_ = B.s === o.i, tk = !var_ && B.s >= 0 && OY[B.s].tk === o.tk, vo = B.s < 0 ? voleE(o, volHz(shGir())) : null, hav = !!vo, sv = !shAtak(o, B), dE = sv ? degisE(o) : null;
+    const o = SP.ben; if (!o || !K) return; const B = K.B, var_ = B.s === o.i, tk = !var_ && B.s >= 0 && OY[B.s].tk === o.tk, vo = B.s < 0 ? voleE(o, volHz(shGir())) : null, hav = !!vo, sv = !shAtak(o, B), /* arkadaş o an kaysa da düğme yerinde kalır */ dE = sv && eş(o).some(q => q.bot && !q.kaleci);
     const ys = tusYon('sut'), yp = tusYon('pas') === 'u', ya = tusYon('ara') === 'u';
     tusYaz('sut', hav ? { an: 'vole', ad: ç('Şut'), ok: '', g: 0, par: 1, kap: 0 } : sv ? { an: 'kay', ad: ç('Kay'), ok: '', g: 0, par: 0, kap: o.tkb > 0 } : { an: 'sut', ok: 'ulr', ad: !(o.sj > 0) ? ç('Şut') : ys === 'u' ? ç('Aşırtma') : ys === 'd' ? ç('Vazgeç') : ys ? ç('Plase') : ç('Şut'), g: o.sj || 0, tam: o.sj > .55 && o.sj < .86, par: 0, kap: 0 });
     tusYaz('pas', sv ? { an: 'deg', ad: ç('Değiştir'), ok: '', yok: !dE, g: 0 } : { an: 'pas', ok: 'u', yok: 0, ad: o.pt > 0 && tusYon('pas') === 'd' ? ç('Vazgeç') : yp && o.pt > 0 ? ç('Orta aç') : ç('Pas'), g: o.pt > 0 ? Math.min(1, (G.t - o.pt) / .24) : 0, tam: o.pt > 0 && G.t - o.pt > .24 });
@@ -10257,7 +10257,7 @@ function uiEkran() {
 /* ===== 11b. YENİ SÜRÜM HABERİ VE İNTERNETSİZ AÇILIŞ =====
    Sayfa kendi adresine arada bir bakar: değişmediyse tarayıcı tek satırlık bir yanıtla yetinir, değiştiyse yalnızca ilk parça okunup indirme kesilir.
    Yeni sürüm varsa menüde "Güncelle" çıkar; oyunun ortasında hiçbir şey sorulmaz. sw.js oyunu telefonda saklar: internet yokken de açılır, varken her zaman en yenisi gelir */
-const SURUM = '21.2', suSay = s => String(s).split('.').map(Number), suYeni = (a, b) => { const x = suSay(a), y = suSay(b); for (let i = 0; i < 3; i++) if ((x[i] | 0) !== (y[i] | 0)) return (x[i] | 0) > (y[i] | 0); return false; };
+const SURUM = '21.2.1', suSay = s => String(s).split('.').map(Number), suYeni = (a, b) => { const x = suSay(a), y = suSay(b); for (let i = 0; i < 3; i++) if ((x[i] | 0) !== (y[i] | 0)) return (x[i] | 0) > (y[i] | 0); return false; };
 let suT = -9e9, suV = '', suMs = 0;
 async function suBak(zor) {
   if (suV || suMs || !location.protocol.startsWith('http') || navigator.onLine === false || document.hidden || performance.now() - suT < (zor ? 2e4 : 6e5)) return; suT = performance.now(); suMs = 1; const c = new AbortController(), sn = setTimeout(() => c.abort(), 15000);
